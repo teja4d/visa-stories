@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "visa-stories",
+  "private_key_id": "1565075ddb7b46f68e7ec7a976b920e6264daf3c",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQC6+rPqxAFqtahu\ncJcvnqFUfsxAnr9Cgg2XlfehQIaKyjmdCgYP8j5T5EdEjIgg6p/F7D7EnCvJ9KQK\n+RtfIK71s0T7Y2JniO9qkoEIIzL1IXn4uL3zblKnnlPjlMRNNpv5kY975TD77NP1\naSZWWACY0VCgY8jiD0G2ZPYDG9LLw5TLdh4pw5si/G4+5OCpWI8ESFkVUOt/0XY+\nokG/dNAsOf8a53nuyZJQsyqysBt0Z6ksbiGJdDCCTWUX1bRa33cwVcgGGPKdy7hB\nC+UsctFIr3KTj3pJSBN8Px41GUNZ9cLryoZGQx6/ErD4I2vdY2JTnwcfrXKsNaw5\nmxIFTeaTAgMBAAECggEAFGuMz/bYBhoQwFRLg/KEbACXuKGdrFsdC5EKmkcRv9aW\nCYXZY6RxFM25es2zkDoPeO4ewhohg3d+8t6BvsHdrw0FBkS0WoT59gmfTeQ04dCQ\nzDkLhapmxyeOFyyyw5FTN3j40pm/38OIN8+5VXSxm/7qxJl2jDmzqNfIhk5jlx0f\n31mw7do1PQqcZ+Vo/lo7NzVuKCZgM6YuDdiDqAbViAZHi3eHrVgXb7TIM6mgKJVy\n7f+cTCoMJi25ieCKK5OmRUlV4JPOacmNZwMocItJ1qJusvG25fqQoMue7oUzCYo0\n0VKzjeXugwKJ3wGWYpeIl+zVCdzkK+S8pnF5Nb+EAQKBgQDg06R0A1doAj41NlLZ\nY7hcM5ZMRA0hHDwZ3HD1N0GoWuR5rf8L5UukhF40Q6qfQHyszXrfu3ZJxIjuV+IL\n6gU8zy8IXO81s55nffbY2ziTjGxruZD06D2d3rErwvXIP26LuApGfr3xk/Ut1Bdm\nItXBF6/s5mCFlAry/Qmk/rHgIwKBgQDU56TTd0nAmnQPjILtMavfyHg/pWsrgkIg\n6cdflrQyWa/EH34QY+uivcdTmqPevym3MUSIuk6tUH2C4JfB82kKj4UoOWmtvXHs\nNhcqhAbv1iXXKPQ/26WxTGzDunrLE8Jo9az/qZz1hzb+srUIoaNboEU+a2a/wsTv\nAzdmSBwO0QKBgQDe61qzISEIYrj1oABzxfllikzrH8p42vsIlVd2/Cvg1waVU52A\nWQEwhYK2haVms9Uqra64qbI2oGU5FfBu6cH5smArBaK1d3yHlxEroemt+t0BzwPY\noXF+1/CJuIxk2egtJvUhQsfpAVBn+VSeE8on4+mulhp8N/bHSXfHnjYWSwKBgQCT\nmDba5pJ5dFnLQbSuLMYjMD20mb+u/PFNEeRGbxpi4WwJQW/Kewqq2nepjMXXsJyB\nxCTnyIise+VW6s4qBc2nJZHBLfQGHxQwFdt/fOG2OLYo79pLvsCiJgIsukVQLVWU\nH+SbpIEMcX19mnQIFM5DwdrfB+PGQob1zzwDqy/QUQKBgQCR3Mfprj1Unx1/Ihp2\nUiu4s55zzVHwcL4DCLw2dGqZat8Dg9x0ypHl0pKxvnc4ULW7TAfDbdktRSTYkGOq\n8JkfGHICApmBy1EWUsmb5umpw9mrt/V6ArtUcVFtX6TkbY/hraLaB3zXNDFic4y8\nDn1E0ekryjU7uDfVtGij5GV1Wg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-zmv7q@visa-stories.iam.gserviceaccount.com",
+  "client_id": "115568215025671087381",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-zmv7q%40visa-stories.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "mandatory_documentsList",
+    "documentName": "Mandatory documents",
+    "documentsList": [
+      {
+        "id": 7,
+        "label": "Passport"
+      },
+      {
+        "id": 8,
+        "label": "Original I‐20"
+      },
+      {
+        "id": 9,
+        "label": "Axis BankReceipt"
+      },
+      {
+        "id": 10,
+        "label": "SEVIS Fee Receipt [Print]"
+      },
+      {
+        "id": 11,
+        "label": "Appointment Confirmation[Print]"
+      },
+      {
+        "id": 12,
+        "label": "DS‐160 Confirmation[Print]"
+      }
+    ]
+  },
+  {
+    "id": "academic",
+    "documentName": "Academic documents",
+    "documentsList": [
+      {
+        "id": 1,
+        "label": "10th"
+      },
+      {
+        "id": 2,
+        "label": "Intermediate"
+      },
+      {
+        "id": 3,
+        "label": "Bachelors Original Memos/PC/Convocation"
+      },
+      {
+        "id": 4,
+        "label": "Masters Original Memos/PC/Convocation"
+      },
+      {
+        "id": 5,
+        "label": "IELTS /TOEFLScorecard"
+      },
+      {
+        "id": 6,
+        "label": "GRE/GMAT/SAT Scorecard"
+      }
+    ]
+  },
+  {
+    "id": "income_documentsList",
+    "documentName": "Income documents",
+    "documentsList": [
+      {
+        "id": "salary_income",
+        "label": "Salary Income [IT Returns]"
+      },
+      {
+        "id": "business_income",
+        "label": "Business Income [IT Returns]"
+      },
+      {
+        "id": "rental_income",
+        "label": "Rental Income [Rental Agreement]"
+      },
+      {
+        "id": "agricultural_income",
+        "label": "Agricultural Income"
+      },
+      {
+        "id": "interests_dividends",
+        "label": "Interests and Dividends from Bank"
+      }
+    ]
+  },
+  {
+    "id": "assets",
+    "documentName": "Assets documents",
+    "documentsList": [
+      {
+        "id": "sale_deed_flat",
+        "label": "Sale deed for: Flat/ Independent House"
+      },
+      {
+        "id": "sale_deed_shop",
+        "label": "Sale deed for: Shop/ Commercial Property"
+      },
+      {
+        "id": "sale_deed_land",
+        "label": "Sale deed for: Land"
+      },
+      {
+        "id": "pattadhar_passbook",
+        "label": "Pattadhar Passbook"
+      },
+      {
+        "id": "agricultural_land",
+        "label": "Agricultural Land"
+      },
+      {
+        "id": "agricultural_properties",
+        "label": "MRO report for all agricultural Properties"
+      },
+      {
+        "id": "urban_properties",
+        "label": "CE Valuation Report for all Urban Properties"
+      }
+    ]
+  },
+  {
+    "id": "liquid_cash",
+    "documentName": "Bank douments",
+    "documentsList": [
+      {
+        "id": "bank_loan",
+        "label": "Bank Loan [Letter from Bank on Letterhead]"
+      },
+      {
+        "id": "savings_account",
+        "label": "Savings Account [Bank Statement + Bank Certificate]"
+      },
+      {
+        "id": "fixed_deposit",
+        "label": "Fixed Deposit"
+      },
+      {
+        "id": "postal_deposits",
+        "label": "Postal Deposits [Passbook + Letter from Post Master]"
+      }
+    ]
+  },
+  {
+    "id": "job_experience",
+    "documentName": "Job experinece",
+    "documentsList": [
+      {
+        "id": "appointment_letter",
+        "label": "Appointment Letter"
+      },
+      {
+        "id": "salary_slips",
+        "label": "Salary Slips"
+      },
+      {
+        "id": "experience_letter",
+        "label": "Experience/Relieving Letter"
+      },
+      {
+        "id": "internship_letter",
+        "label": "Internship Letter"
+      },
+      {
+        "id": "it_returns",
+        "label": "IT Returns/Form 16"
+      }
+    ]
+  }
+]
