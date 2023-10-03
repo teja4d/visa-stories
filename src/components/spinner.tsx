@@ -1,8 +1,7 @@
 import React from 'react';
 
-type Props = {};
 
-function SpinnerComponent({}: Props) {
+function SpinnerComponent() {
   return (
     <div>
       <div className='text-center'>
