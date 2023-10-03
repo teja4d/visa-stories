@@ -41,16 +41,14 @@ export const getStaticProps: GetStaticProps<Props> = async (context) => {
     const data: InterviewDataFields | null = await InterviewDataModel.findOne({
       _id: experienceId,
     });
-
     if (!data) {
       return {
         notFound: true,
       };
     }
-
     return {
       props: {
-        details: data,
+        details: JSON.parse(JSON.stringify(data)),
         title:
           data.interview_details.interview_city +
           ' | ' +
@@ -72,7 +70,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   try {
     connectDB();
-    const data: InterviewDataFields[] = await fetchInterviewDataWithPagination('0', 10);
+    const dataRes = await fetchInterviewDataWithPagination('0', 10);
+    const data:InterviewDataFields[] = JSON.parse(JSON.stringify(dataRes));
+
     if (data) {
       const paths = data.map((x) => ({
         params: {
