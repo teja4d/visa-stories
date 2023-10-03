@@ -1,9 +1,8 @@
+import { InterviewConversationDetailFields } from 'models/interviewDataSchema';
 import React, { useState } from 'react';
 
-import { InterviewConversationDetail } from '@/lib/InterviewsdataTypes';
-
 interface Props {
-  conversation: InterviewConversationDetail[];
+  conversation: InterviewConversationDetailFields[];
 }
 
 function Conversation({ conversation }: Props) {

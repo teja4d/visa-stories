@@ -1,102 +1,105 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { InterviewDataFields, InterviewDataModel } from 'models/interviewDataSchema';
+import { NextApiRequest, NextApiResponse } from 'next';
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import { InterviewData } from "@/lib/InterviewsdataTypes";
+import connectDB from '@/database/db';
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<InterviewData[]>
+  res: NextApiResponse<InterviewDataFields[]>
 ) {
   try {
-    const db = firebaseAdmin;
+    await connectDB(); // Connect to your MongoDB
 
     const consulate =
-      req.query.consulate && typeof req.query.consulate === "string"
+      req.query.consulate && typeof req.query.consulate === 'string'
         ? req.query.consulate
-        : "";
-    //split at ,
-    const consulateList = consulate.split(",");
+        : '';
+    // Split at ,
+    const consulateList = consulate.split(',');
     const outcome =
-      req.query.outcome && typeof req.query.outcome === "string"
+      req.query.outcome && typeof req.query.outcome === 'string'
         ? req.query.outcome
-        : "";
-    //split at ,
-    const outcomeList = outcome.split(",");
+        : '';
+    // Split at ,
+    const outcomeList = outcome.split(',');
     const years =
-      req.query.year && typeof req.query.year === "string"
+      req.query.year && typeof req.query.year === 'string'
         ? req.query.year
-        : "";
-    //split at ,
-    const yearsList = years.split(",");
+        : '';
+    // Split at ,
+    const yearsList = years.split(',');
 
     const jobList =
-      req.query.job && typeof req.query.job === "string"
+      req.query.job && typeof req.query.job === 'string'
         ? req.query.job
-        : "";
+        : '';
     const search =
-      req.query.search && typeof req.query.search === "string"
+      req.query.search && typeof req.query.search === 'string'
         ? req.query.search
-        : "";
+        : '';
 
-    //add limit and offset to ref
-    const ref = db
-      .ref("visa-stories-api")
-      .orderByKey()
+    // Fetch interview data from MongoDB
+    const interviewDataList = await InterviewDataModel.find();
 
-    const snapshot = await ref.once("value");
+    // Initialize the interviewsList
+    let interviewsList: InterviewDataFields[] = [];
 
-    let interviewsList: InterviewData[] = [];
-    snapshot.forEach((childSnapshot) => {
-      const user: InterviewData = {
-        id: childSnapshot.val().id,
-        interview_details: childSnapshot.val().interview_details,
-        exam_details: childSnapshot.val().exam_details,
-        education_details: childSnapshot.val().education_details,
-        job_details: childSnapshot.val().job_details,
-        conversation: childSnapshot.val()
-          .conversations,
+    // Iterate through the MongoDB results and format the data
+    interviewDataList.forEach((item) => {
+      const user: InterviewDataFields = {
+        _id: item._id,//.toString(), // Convert ObjectId to string
+        interview_details: item.interview_details,
+        exam_details: item.exam_details,
+        education_details: item.education_details,
+        job_details: item.job_details,
+        conversations: item.conversations,
       };
       interviewsList.push(user);
     });
 
-    //filter by consulate
-    if (consulateList.length > 0 && consulate !== "All" && consulate !== "undefined") {
-      interviewsList = interviewsList.filter((item) => consulateList.includes(item.interview_details.interview_city))
+    // Filter by consulate
+    if (consulateList.length > 0 && consulate !== 'All' && consulate !== 'undefined') {
+      interviewsList = interviewsList.filter((item) =>
+        consulateList.includes(item.interview_details.interview_city)
+      );
     }
 
-    //filter by outcome
-    if (outcomeList.length > 0 && outcome !== "All" && outcome !== "undefined") {
+    // Filter by outcome
+    if (outcomeList.length > 0 && outcome !== 'All' && outcome !== 'undefined') {
       interviewsList = interviewsList.filter((item) =>
         outcomeList.includes(item.interview_details.interview_outcome)
       );
     }
 
-    //filter by years
-    if (yearsList.length > 0 && years !== "All" && years !== "undefined") {
+    // Filter by years
+    if (yearsList.length > 0 && years !== 'All' && years !== 'undefined') {
       interviewsList = interviewsList.filter((item) =>
-        yearsList.includes(item.interview_details.interview_date.toString())
+        yearsList.includes(item.interview_details.interview_date.getFullYear().toString())
       );
     }
-    //filter by search
-    if (search !== "" && search !== "All" && search !== "undefined") {
-      interviewsList = interviewsList.filter((item) => item.interview_details.university.toLowerCase()
-        .includes(search.toLowerCase())
-      );
-    }
-    if (jobList !== "" && jobList !== "All" && jobList !== "undefined") {
 
-      if (jobList === "0") {
+    // Filter by search
+    if (search !== '' && search !== 'All' && search !== 'undefined') {
+      interviewsList = interviewsList.filter((item) =>
+        item.interview_details.university.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    // Filter by jobList
+    if (jobList !== '' && jobList !== 'All' && jobList !== 'undefined') {
+      if (jobList === '0') {
         interviewsList = interviewsList.filter((item) => +item.job_details.job_years === 0);
-      }
-      else {
-        const [minDuration, maxDuration] = jobList.split(",").map(Number);
+      } else {
+        const [minDuration, maxDuration] = jobList.split(',').map(Number);
         interviewsList = interviewsList.filter((item) =>
           +item.job_details.job_years >= minDuration && +item.job_details.job_years <= maxDuration
         );
       }
     }
+
     res.status(200).json(interviewsList);
   } catch (error) {
+    console.error('Error fetching data:', error);
     res.status(500);
   }
 }

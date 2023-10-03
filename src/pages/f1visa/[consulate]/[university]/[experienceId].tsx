@@ -1,6 +1,5 @@
+import { InterviewDataFields } from 'models/interviewDataSchema';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-
-import { InterviewData } from '@/lib/InterviewsdataTypes';
 
 import InterviewExperience from '@/components/interview-details-page/interview-experience-page';
 import DefaultLayout from '@/components/layout/Layout';
@@ -9,7 +8,7 @@ import Seo from '@/components/Seo';
 import { InterviewsListProps } from '@/pages/f1visa';
 
 interface Props {
-  details: InterviewData | undefined;
+  details: InterviewDataFields | undefined;
   title: string;
 }
 
@@ -34,7 +33,7 @@ export const getStaticProps: GetStaticProps<Props> = async (context) => {
   const res = await fetch(
     `http://localhost:3000/api/interviewdetails/?id=${experienceId}`
   );
-  const data: InterviewData = await res.json();
+  const data: InterviewDataFields = await res.json();
   if (!data) {
     return {
       notFound: true,

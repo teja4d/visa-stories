@@ -1,8 +1,7 @@
+import { InterviewDataFields } from 'models/interviewDataSchema';
 import { useRouter } from 'next/router';
 import { FC, useEffect } from 'react';
 import { IoArrowBackOutline } from 'react-icons/io5';
-
-import { InterviewData } from '@/lib/InterviewsdataTypes';
 
 import Button from '@/components/buttons/Button';
 import MainScreen from '@/components/layout/MainScreen';
@@ -11,7 +10,7 @@ import PostCard from '@/components/post-card/post-card';
 
 
 interface Props {
-  details: InterviewData;
+  details: InterviewDataFields;
 }
 
 const InterviewExperience: FC<Props> = ({ details }: Props) => {

@@ -1,33 +1,34 @@
+import { InterviewDataFields,InterviewDataModel } from "models/interviewDataSchema";
 import { NextApiRequest, NextApiResponse } from "next";
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import { InterviewData } from "@/lib/InterviewsdataTypes";
+import connectDB from "@/database/db";
 
-import { InterviewsListProps } from "@/pages/f1visa";
-
-module.exports = async function handler(
+export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<InterviewsListProps[]>
+  res: NextApiResponse
 ) {
   try {
-    const db = firebaseAdmin;
-    const ref = db.ref('visa-stories-api').orderByKey();
-    const searchKey = req.query.search;
-    //convert to string
-    const searchKeyString = searchKey?.toString() || "";
-    const snapshot = await ref.once("value");
-    //get all universties with contains the give string
-    const universities: InterviewData[] = snapshot.val();
-    const universitiesData = Object.values(universities).map((item) => item.interview_details);
-    const universitiesList: InterviewsListProps[] = universitiesData.filter((item) => item.university.toLowerCase().includes(searchKeyString.toLowerCase() || " ")).map
-      ((item, index) => {
-        return {
-          id: index,
-          interview_details: item,
-        };
-      });
-    res.status(200).json(universitiesList);
+    await connectDB(); // Connect to your MongoDB
+
+    const searchKey = req.query.search?.toString().toLowerCase() || '';
+
+    // Fetch interview data from MongoDB based on the university field
+    const universitiesList = await InterviewDataModel.find({
+      'interview_details.university': { $regex: searchKey, $options: 'i' }, // Case-insensitive search
+    });
+
+    // Check if any universities match the search criteria
+    if (universitiesList.length > 0) {
+      const formattedUniversitiesList = universitiesList.map((item) => ({
+        _id: item._id.toString(), // Convert ObjectId to string
+        interview_details: item.interview_details as InterviewDataFields['interview_details'],
+      }));
+      res.status(200).json(formattedUniversitiesList);
+    } else {
+      res.status(404).json({ message: 'No matching universities found' });
+    }
   } catch (error) {
-    res.status(500);
+    console.error('Error fetching data:', error);
+    res.status(500).json({ message: 'Internal server error' });
   }
 }

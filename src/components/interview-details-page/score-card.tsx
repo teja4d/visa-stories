@@ -1,11 +1,10 @@
+import { EducationDetailsFields, ExamDetailsFields, JobDetailsFields } from 'models/interviewDataSchema';
 import React from 'react';
 
-import { EducationDetails, ExamDetails, JobDetails } from '@/lib/InterviewsdataTypes';
-
 type Props = {
-  examDetails: ExamDetails;
-  jobDetails: JobDetails;
-  graduateDetails: EducationDetails;
+  examDetails: ExamDetailsFields;
+  jobDetails: JobDetailsFields;
+  graduateDetails: EducationDetailsFields;
   visa_attempts:number
 };
 

@@ -1,9 +1,10 @@
+import { InterviewDataFields } from 'models/interviewDataSchema';
+import { Types } from 'mongoose';
 import React, { useEffect, useRef, useState } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import { MdOutlineFilterList } from 'react-icons/md';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import { InterviewData } from '@/lib/InterviewsdataTypes';
 import useMobile from '@/hooks/useMobile';
 import useScrollMemory from '@/hooks/useScrollMemory';
 
@@ -14,13 +15,14 @@ import PostCardSkeleton from '@/components/post-card/post-card-skeleton';
 import SearchBar from '@/components/search-bar';
 
 type Props = {
-  details: InterviewData[] | undefined;
+  details: InterviewDataFields[] | undefined;
   loading: boolean;
   handleLoadMore: () => void;
   handleClearFilters: () => void;
   handleFilter: () => void;
   showFiltersResult: boolean;
   resultsFound?: number;
+  handleLikeAndComment:(id:Types.ObjectId) => void
 };
 
 function InterviewsList({
@@ -31,6 +33,7 @@ function InterviewsList({
   handleClearFilters,
   handleFilter,
   resultsFound,
+  handleLikeAndComment
 }: Props) {
   useScrollMemory();
   const [hasMore, setHasMore] = useState(true);
@@ -95,7 +98,7 @@ function InterviewsList({
               }
               return (
                 <div key={i} className='my-2'>
-                  <PostCard details={interview_list} />
+                  <PostCard handleLikeAndComment={handleLikeAndComment} details={interview_list} />
                 </div>
               );
             })}
@@ -111,7 +114,7 @@ function InterviewsList({
             }
             return (
               <div key={i} className='my-2'>
-                <PostCard details={interview_list} />
+                <PostCard handleLikeAndComment={handleLikeAndComment} details={interview_list} />
               </div>
             );
           })}

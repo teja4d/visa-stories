@@ -1,31 +1,39 @@
+import { InterviewDataModel } from "models/interviewDataSchema";
 import { NextApiRequest, NextApiResponse } from "next";
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import {FilterProps, InterviewData } from "@/lib/InterviewsdataTypes";
+import { FilterProps } from "@/lib/InterviewsdataTypes";
 
-module.exports = async function handler(
+import connectDB from "@/database/db";
+
+export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<FilterProps[]>
 ) {
   try {
-    const db = firebaseAdmin;
-    const ref = db.ref('visa-stories-api').orderByKey();
-    const snapshot = await ref.once("value");
-    const cities:InterviewData[] = snapshot.val(); 
-    const citiesList = Object.values(cities).map((item) => item.interview_details.interview_city);
+    await connectDB(); // Connect to your MongoDB
+
+    // Fetch interview data from MongoDB
+    const interviewDataList = await InterviewDataModel.find();
+
+    // Get all unique interview cities and count them
+    const citiesList = interviewDataList.map(
+      (item) => item.interview_details.interview_city
+    );
     const uniqueCities = [...new Set(citiesList)];
-    const citiesCount:FilterProps[] = uniqueCities.filter(x => x !== '').map((city,index) => {
-      return {
+
+    const citiesCount: FilterProps[] = uniqueCities
+      .filter((city) => city !== '')
+      .map((city, index) => ({
         count: citiesList.filter((item) => item === city).length,
         label: city,
         value: city,
         checked: false,
         id: index,
-      };
-      
-    });
+      }));
+
     res.status(200).json(citiesCount);
   } catch (error) {
+    console.error('Error fetching data:', error);
     res.status(500);
   }
 }

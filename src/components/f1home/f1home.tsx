@@ -1,11 +1,12 @@
+import { InterviewDataFields } from 'models/interviewDataSchema';
+import { Types } from 'mongoose';
 import { useRouter } from 'next/router';
 import React, { FC, useEffect } from 'react';
 
-import { FilterProps, InterviewData } from '@/lib/InterviewsdataTypes';
+import { FilterProps} from '@/lib/InterviewsdataTypes';
 import useMobile from '@/hooks/useMobile';
 
 import BottomDrawer from '@/components/bottom-drawer';
-import Card from '@/components/card';
 import { FiltersCard } from '@/components/f1home/filters-card';
 import InterviewsList from '@/components/f1home/interviewsList';
 import MainScreen from '@/components/layout/MainScreen';
@@ -13,7 +14,7 @@ import PostCardSkeleton from '@/components/post-card/post-card-skeleton';
 import SearchBar from '@/components/search-bar';
 
 interface Props {
-  details: InterviewData[];
+  details: InterviewDataFields[];
   title: string;
   onHandleLoadMore: () => void;
   onHandleClearfilters:()=>void;
@@ -25,6 +26,7 @@ interface Props {
   isFilterLoading:boolean;
   isListLoading:boolean;
   resultsFound?:number;
+  handleLikeAndComment:(id:Types.ObjectId) => void;
 
 }
 
@@ -45,7 +47,8 @@ const F1HomePage: FC<Props> = ({
   jobFilters,
   yearFilters,
   resultsFound,
-  onHandleClearfilters
+  onHandleClearfilters,
+  handleLikeAndComment
 }: Props) => {
   const router = useRouter();
   const { query } = router;
@@ -114,6 +117,7 @@ const F1HomePage: FC<Props> = ({
               handleFilter={handleFilter}
               handleClearFilters={onHandleClearfilters}
               handleLoadMore={onHandleLoadMore}
+              handleLikeAndComment={handleLikeAndComment}
               details={details}
               loading={isListLoading}
               showFiltersResult={showFiltersDetails}

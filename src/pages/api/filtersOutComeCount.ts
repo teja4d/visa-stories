@@ -1,31 +1,39 @@
+import { InterviewDataModel } from "models/interviewDataSchema";
 import { NextApiRequest, NextApiResponse } from "next";
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import {FilterProps, InterviewData } from "@/lib/InterviewsdataTypes";
+import { FilterProps } from "@/lib/InterviewsdataTypes";
 
-module.exports = async function handler(
+import connectDB from "@/database/db";
+
+export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<FilterProps[]>
 ) {
   try {
-    const db = firebaseAdmin;
-    const ref = db.ref('visa-stories-api').orderByKey();
-    const snapshot = await ref.once("value");
-    //get all unique interview visaOutCome with count
-    const visaOutCome:InterviewData[] = snapshot.val();
-    const visaOutComeList = Object.values(visaOutCome).map((item) => item.interview_details.interview_outcome);
-    const uniquevisaOutCome = [...new Set(visaOutComeList)];
-    const visaOutComeCount:FilterProps[] = uniquevisaOutCome.filter(x=> x!=='').map((city,index) => {
-      return {
-        count: visaOutComeList.filter((item) => item === city).length,
-        label:  city,
-        value: city,
+    await connectDB(); // Connect to your MongoDB
+
+    // Fetch interview data from MongoDB
+    const interviewDataList = await InterviewDataModel.find();
+
+    // Get all unique visa outcomes and count them
+    const visaOutcomesList = interviewDataList.map(
+      (item) => item.interview_details.interview_outcome
+    );
+    const uniqueVisaOutcomes = [...new Set(visaOutcomesList)];
+
+    const visaOutcomesCount: FilterProps[] = uniqueVisaOutcomes
+      .filter((outcome) => outcome !== '')
+      .map((outcome, index) => ({
+        count: visaOutcomesList.filter((item) => item === outcome).length,
+        label: outcome,
+        value: outcome,
         checked: false,
         id: index,
-      };
-    });
-    res.status(200).json(visaOutComeCount);
+      }));
+
+    res.status(200).json(visaOutcomesCount);
   } catch (error) {
+    console.error('Error fetching data:', error);
     res.status(500);
   }
 }

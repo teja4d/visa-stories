@@ -1,3 +1,8 @@
+import {
+  InterviewDataFields,
+  InterviewDetailsFields,
+} from 'models/interviewDataSchema';
+import { Types } from 'mongoose';
 import React, { ReactElement, useState } from 'react';
 import { AiTwotoneLike } from 'react-icons/ai';
 import { BiCalendar } from 'react-icons/bi';
@@ -5,31 +10,30 @@ import { FaHandsHelping } from 'react-icons/fa';
 import { FiShare2 } from 'react-icons/fi';
 import { HiOutlineBuildingOffice2 } from 'react-icons/hi2';
 
-import { InterviewData, InterviewDetails } from '@/lib/InterviewsdataTypes';
-
 import Conversation from '@/components/interview-details-page/conversation';
 import Scorecard from '@/components/interview-details-page/score-card';
 import ToastNotification from '@/components/toast-notification';
 
 type Props = {
-  details: InterviewData;
+  details: InterviewDataFields;
   children?: ReactElement;
+  handleLikeAndComment:(id:Types.ObjectId) => void;
 };
 
-function PostCard({ details, children }: Props) {
+function PostCard({ details, children,handleLikeAndComment }: Props) {
   const {
     interview_details,
     job_details,
     education_details,
     exam_details,
-    conversation,
-    id,
+    conversations,
+    _id,
   } = details;
 
   const [isLiked, setIsLiked] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
-  const handleShare = async (details: InterviewDetails) => {
+  const handleShare = async (details: InterviewDetailsFields) => {
     if (window.navigator.vibrate) {
       window.navigator.vibrate(10);
     }
@@ -43,7 +47,7 @@ function PostCard({ details, children }: Props) {
       text: 'Hey ! Check this F1 visa experince',
       url:
         window.location.href +
-        `/${details.interview_city}/${details.university}/${id}`,
+        `/${details.interview_city}/${details.university}/${_id}`,
     };
 
     // try {
@@ -82,10 +86,12 @@ function PostCard({ details, children }: Props) {
   };
 
   //add vibration if supported
-  const handleLike = () => {
+  const handleLike = async () => {
     if (window.navigator.vibrate) {
       window.navigator.vibrate(10);
     }
+    //call likeandcommentapi and pass body
+    handleLikeAndComment(_id)
     setIsLiked(!isLiked);
   };
 
@@ -100,7 +106,11 @@ function PostCard({ details, children }: Props) {
             <div className='mt-2 flex text-sm text-gray-500'>
               <BiCalendar className='h-5 w-5' />
               <p className='mx-2 text-sm leading-6 lg:text-sm '>
-                {interview_details?.interview_date.toString()}{' '}
+                {
+                  new Date(interview_details?.interview_date)
+                    .toISOString()
+                    .split('T')[0]
+                }{' '}
               </p>
               <HiOutlineBuildingOffice2 className='ml-1 h-5 w-5 ' />
               <p className='mx-1 max-w-md text-sm leading-6 lg:text-sm'>
@@ -132,14 +142,14 @@ function PostCard({ details, children }: Props) {
       </div>
       <hr className='my-2' />
       <div className='mt-2 px-2 text-sm leading-normal text-gray-800 md:leading-relaxed'>
-        <Conversation conversation={conversation} />
+        <Conversation conversation={conversations} />
       </div>
-      <div className='mt-3 flex items-center px-2 text-xs text-gray-500'>
+      {/* <div className='mt-3 flex items-center px-2 text-xs text-gray-500'>
         <AiTwotoneLike className='h-4 w-4' color='#0E86D4' />
         <FaHandsHelping className='h-4 w-4' color='green' />
         <span className='ml-1'>47 • 26 comments</span>
-      </div>
-      <hr className='my-2' />
+      </div> */}
+      {/* <hr className='my-2' />
       <div className='flex justify-between text-gray-500 md:space-x-4 '>
         <button
           className='flex items-center space-x-2 rounded p-1 px-2 font-medium transition duration-200 hover:bg-gray-200 focus:outline-none'
@@ -151,7 +161,7 @@ function PostCard({ details, children }: Props) {
           <p className='text-lg sm:text-lg lg:text-sm'>
             Like{isLiked ? 'd' : ''}
           </p>
-        </button>
+        </button> */}
         {/* <Link
           href={`/f1experience/${interview_details.interview_city}/${interview_details.university}/${id}`}
           className='flex items-center space-x-2 rounded p-1 px-2 font-medium transition duration-200 hover:bg-gray-200 focus:outline-none'
@@ -159,14 +169,14 @@ function PostCard({ details, children }: Props) {
           <BiCommentDetail className='h-6 w-6 p-0.5' />
           <p className='text-lg lg:text-sm sm:text-lg'>Comment</p>
         </Link> */}
-        <button
+        {/* <button
           onClick={() => handleShare(details.interview_details)}
           className='flex items-center space-x-2 rounded p-1 px-2 font-medium transition duration-200 hover:bg-gray-200 focus:outline-none'
         >
           <FiShare2 className='h-6 w-6 p-0.5' />
           <p className='text-lg sm:text-lg lg:text-sm'>Share</p>
         </button>
-      </div>
+      </div> */}
       {isCopied && (
         <ToastNotification
           variant='success'

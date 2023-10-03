@@ -1,36 +1,40 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import { InterviewDataModel } from 'models/interviewDataSchema';
+import { NextApiRequest, NextApiResponse } from 'next';
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import { FilterProps, InterviewData } from "@/lib/InterviewsdataTypes";
+import { FilterProps } from '@/lib/InterviewsdataTypes';
+
+import connectDB from '@/database/db';
+// Import your MongoDB connection function
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<FilterProps[]|Error>
+  res: NextApiResponse<FilterProps[] | Error>
 ) {
   try {
-    const db = firebaseAdmin;
-    const ref = db.ref("visa-stories-api").orderByKey();
-    const snapshot = await ref.once("value");
-    
-    // Get all unique interview cities with count
-    const cities: InterviewData[] = snapshot.val();
-    const citiesList = Object.values(cities).map(
+    await connectDB(); // Connect to your MongoDB
+
+    // Fetch interview data from MongoDB
+    const interviewDataList = await InterviewDataModel.find();
+
+    // Get all unique years and count them
+    const yearsList = interviewDataList.map(
       (item) => new Date(item.interview_details.interview_date).getFullYear().toString()
     );
-    const uniqueCities = [...new Set(citiesList)];
-    
-    const citiesCount: FilterProps[] = uniqueCities
-      .filter((x) => x === "2022" || x === "2023")
-      .map((city, index) => ({
-        count: citiesList.filter((item) => item === city).length,
-        label: city !== "0" ? city : "Others",
-        value: city,
+    const uniqueYears = [...new Set(yearsList)];
+
+    const yearsCount: FilterProps[] = uniqueYears
+      .filter((year) => year === '2022' || year === '2023')
+      .map((year, index) => ({
+        count: yearsList.filter((item) => item === year).length,
+        label: year !== '0' ? year : 'Others',
+        value: year,
         checked: false,
         id: index,
       }));
 
-    res.status(200).json(citiesCount);
+    res.status(200).json(yearsCount);
   } catch (error) {
-    res.status(500)
+    console.error('Error fetching data:', error);
+    res.status(500);
   }
 }

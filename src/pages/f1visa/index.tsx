@@ -1,3 +1,5 @@
+import { InterviewDataFields, InterviewDetailsFields } from 'models/interviewDataSchema';
+import { Types } from 'mongoose';
 import { GetStaticProps, NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -5,8 +7,6 @@ import { SWRResponse } from 'swr';
 
 import {
   FilterProps,
-  InterviewData,
-  InterviewDetails,
 } from '@/lib/InterviewsdataTypes';
 import { useInterviewData } from '@/hooks/useInterviews';
 
@@ -14,7 +14,7 @@ import F1HomePage from '@/components/f1home/f1home';
 import DefaultLayout from '@/components/layout/Layout';
 
 interface Props {
-  details: InterviewData[];
+  details: InterviewDataFields[];
   title: string;
   filtersCount: {
     consulateCount: FilterProps[];
@@ -24,17 +24,17 @@ interface Props {
 }
 
 export interface InterviewsListProps {
-  interview_details: InterviewDetails;
+  interview_details: InterviewDetailsFields;
   id: number;
 }
 [];
 
 const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
-  const [interviewList, setInterviewList] = useState<InterviewData[]>(details);
+  const [interviewList, setInterviewList] = useState<InterviewDataFields[]>(details);
   const [offset, setOffset] = useState(10);
   const [isFilterMode,setIsFilterMode] = useState(false);
-  const [filteredData,setFilteredData] = useState<InterviewData[]>();
-  const [searchedData,setSearchedData] = useState<InterviewData[]>();
+  const [filteredData,setFilteredData] = useState<InterviewDataFields[]>();
+  const [searchedData,setSearchedData] = useState<InterviewDataFields[]>();
   const [isSearched,setIsSearched] = useState(false);
   const jobFilters:FilterProps[] = [
     {
@@ -78,20 +78,20 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
   const router = useRouter();
   const pageSize = 10;
 
-  const { data, isLoading } : SWRResponse<InterviewData[], Error>  = useInterviewData<InterviewData[] | undefined>(
+  const { data, isLoading } : SWRResponse<InterviewDataFields[], Error>  = useInterviewData<InterviewDataFields[] | undefined>(
     !isFilterMode ? `/api/interviewslist?offset=${offset}` : ''
   );
 
-  const { data: filterData, isLoading: isFilterLoading }:SWRResponse<InterviewData[], Error>  = useInterviewData<
-    InterviewData[] | undefined
+  const { data: filterData, isLoading: isFilterLoading }:SWRResponse<InterviewDataFields[], Error>  = useInterviewData<
+    InterviewDataFields[] | undefined
   >(
     isFilterMode && !filteredData
       ? `/api/filterinterviewsdata?consulate=${router.query.consulate}&outcome=${router.query.outcome}&year=${router.query.year}&job=${router.query.job}&search=${router.query.search}`
       : ''
   );
 
-  const { data: searchData, isLoading: isSearchLoading }:SWRResponse<InterviewData[], Error> = useInterviewData<
-    InterviewData[] | undefined
+  const { data: searchData, isLoading: isSearchLoading }:SWRResponse<InterviewDataFields[], Error> = useInterviewData<
+    InterviewDataFields[] | undefined
   >(
     isSearched && router.query.search
       ? `/api/filterinterviewsdata?consulate=${router.query.consulate}&outcome=${router.query.outcome}&year=${router.query.year}&job=${router.query.job}&search=${router.query.search}`
@@ -211,6 +211,18 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
     //handle apply filters button
   }
 
+  const handleLikeAndComment = async (id:Types.ObjectId) =>{
+    console.log("called")
+    await fetch('/api/likeandcomments',{
+      method:'PUT' ,
+      body:JSON.stringify({
+        documentId: id,
+        isComentType:false,
+        conetent:""
+      })
+    });
+  }
+
   return (
     <DefaultLayout seoProps={{ title: title }}>
       <F1HomePage
@@ -226,6 +238,7 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
         visaOutComeFilters={filtersCount.visaOutComeCount}
         yearFilters={filtersCount.yearCount}
         jobFilters={jobFilters}
+        handleLikeAndComment={handleLikeAndComment}
       />
     </DefaultLayout>
   );
@@ -265,7 +278,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
   return {
     props: {
       title: 'F1 Visa Interviews',
-      details: data as InterviewData[],
+      details: data as InterviewDataFields[],
       filtersCount: {
         consulateCount: filtersConsulateCountData,
         visaOutComeCount: filterOutComeCountData,

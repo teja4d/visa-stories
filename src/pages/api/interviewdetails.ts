@@ -1,26 +1,30 @@
+import { InterviewDataModel } from "models/interviewDataSchema";
 import { NextApiRequest, NextApiResponse } from "next";
 
-import firebaseAdmin from "@/lib/firebase/firebaseAdmin";
-import { InterviewData } from "@/lib/InterviewsdataTypes";
+import connectDB from "@/database/db";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<InterviewData>
+  res: NextApiResponse
 ) {
   try {
-    const db = firebaseAdmin;
-    const query = req.query.id?.toString() || "";
-    const ref = db.ref("visa-stories-api").orderByChild('id').equalTo(query)
-    const snapshot = await ref.once("value");
-    const interviewDetails = snapshot.val();
+    await connectDB(); // Connect to your MongoDB
+
+    const query = req.query.id?.toString() || '';
+
+    // Fetch interview data from MongoDB based on the _id
+    const interviewDetails = await InterviewDataModel.findOne({
+      _id: query,
+    });
+
     // Check if the interviewDetails exist
     if (interviewDetails) {
-      interviewDetails.id = query;
       res.status(200).json(interviewDetails);
     } else {
-      res.status(404);
+      res.status(404).json({ message: 'Interview data not found' });
     }
   } catch (error) {
-    res.status(500).end();
+    console.error('Error fetching data:', error);
+    res.status(500).json({ message: 'Internal server error' });
   }
 }

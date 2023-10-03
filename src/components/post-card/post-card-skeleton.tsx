@@ -40,12 +40,12 @@ function PostCardSkeleton() {
       <div className='mt-2 px-2 text-sm leading-normal text-gray-800 md:leading-relaxed'>
         <div className='h-20 w-full rounded bg-gray-200'></div>
       </div>
-      <div className='mt-3 flex items-center px-2 text-xs text-gray-500'>
+      {/* <div className='mt-3 flex items-center px-2 text-xs text-gray-500'>
         <span className='h-4 w-4 rounded bg-gray-200'></span>
         <span className='h-4 w-4 rounded bg-gray-200'></span>
         <span className='ml-1 h-4 w-16 rounded bg-gray-200'></span>
-      </div>
-      <hr className='my-2' />
+      </div> */}
+      {/* <hr className='my-2' />
       <div className='flex justify-between text-gray-500 md:space-x-4 '>
         <a
           href='#'
@@ -68,7 +68,7 @@ function PostCardSkeleton() {
           <span className='h-5 w-5 rounded bg-gray-200'></span>
           <p className='text-sm'>Share</p>
         </a>
-      </div>
+      </div> */}
     </div>
   );
 }
