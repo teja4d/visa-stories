@@ -1,17 +1,23 @@
-import { InterviewDataFields, InterviewDetailsFields } from 'models/InterviewDataSchema';
+import {
+  InterviewDataFields,
+  InterviewDetailsFields,
+} from 'models/InterviewDataSchema';
 import { Types } from 'mongoose';
 import { GetStaticProps, NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { SWRResponse } from 'swr';
 
-import {
-  FilterProps,
-} from '@/lib/InterviewsdataTypes';
+import { FilterProps } from '@/lib/InterviewsdataTypes';
 import { useInterviewData } from '@/hooks/useInterviews';
 
 import F1HomePage from '@/components/f1home/f1home';
 import DefaultLayout from '@/components/layout/Layout';
+
+import fetchCitiesCount from '@/utilities/consulateHelperFunction';
+import fetchInterviewDataWithPagination from '@/utilities/intervieslistHelperFunction';
+import fetchVisaOutcomesCount from '@/utilities/outcomeHelperFunction';
+import fetchYearsCount from '@/utilities/yearcountHelperFunction';
 
 interface Props {
   details: InterviewDataFields[];
@@ -30,59 +36,62 @@ export interface InterviewsListProps {
 [];
 
 const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
-  const [interviewList, setInterviewList] = useState<InterviewDataFields[]>(details);
+  const [interviewList, setInterviewList] =
+    useState<InterviewDataFields[]>(details);
   const [offset, setOffset] = useState(10);
-  const [isFilterMode,setIsFilterMode] = useState(false);
-  const [filteredData,setFilteredData] = useState<InterviewDataFields[]>();
-  const [searchedData,setSearchedData] = useState<InterviewDataFields[]>();
-  const [isSearched,setIsSearched] = useState(false);
-  const jobFilters:FilterProps[] = [
+  const [isFilterMode, setIsFilterMode] = useState(false);
+  const [filteredData, setFilteredData] = useState<InterviewDataFields[]>();
+  const [searchedData, setSearchedData] = useState<InterviewDataFields[]>();
+  const [isSearched, setIsSearched] = useState(false);
+  const jobFilters: FilterProps[] = [
     {
-      id:0,
-      label:"No exp",
-      value:"0",
-      count:0,
-      checked:false,
+      id: 0,
+      label: 'No exp',
+      value: '0',
+      count: 0,
+      checked: false,
     },
     {
-      id:5,
-      label:"< 1 year",
-      value:"0.1,1",
-      count:0,
-      checked:false,
+      id: 5,
+      label: '< 1 year',
+      value: '0.1,1',
+      count: 0,
+      checked: false,
     },
     {
-      id:1,
-      label:"1-2 years",
-      value:"1,2",
-      count:0,
-      checked:false,
+      id: 1,
+      label: '1-2 years',
+      value: '1,2',
+      count: 0,
+      checked: false,
     },
     {
-      id:2,
-      label:"3-5 years",
-      value:"3,5",
-      count:0,
-      checked:false,
+      id: 2,
+      label: '3-5 years',
+      value: '3,5',
+      count: 0,
+      checked: false,
     },
     {
-      id:3,
-      label:" > 5 years",
-      value:"5,99",
-      count:0,
-      checked:false,
-    }
-
-
-  ]
+      id: 3,
+      label: ' > 5 years',
+      value: '5,99',
+      count: 0,
+      checked: false,
+    },
+  ];
   const router = useRouter();
   const pageSize = 10;
 
-  const { data, isLoading } : SWRResponse<InterviewDataFields[], Error>  = useInterviewData<InterviewDataFields[] | undefined>(
-    !isFilterMode ? `/api/interviewslist?offset=${offset}` : ''
-  );
+  const { data, isLoading }: SWRResponse<InterviewDataFields[], Error> =
+    useInterviewData<InterviewDataFields[] | undefined>(
+      !isFilterMode ? `/api/interviewslist?offset=${offset}` : ''
+    );
 
-  const { data: filterData, isLoading: isFilterLoading }:SWRResponse<InterviewDataFields[], Error>  = useInterviewData<
+  const {
+    data: filterData,
+    isLoading: isFilterLoading,
+  }: SWRResponse<InterviewDataFields[], Error> = useInterviewData<
     InterviewDataFields[] | undefined
   >(
     isFilterMode && !filteredData
@@ -90,7 +99,10 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
       : ''
   );
 
-  const { data: searchData, isLoading: isSearchLoading }:SWRResponse<InterviewDataFields[], Error> = useInterviewData<
+  const {
+    data: searchData,
+    isLoading: isSearchLoading,
+  }: SWRResponse<InterviewDataFields[], Error> = useInterviewData<
     InterviewDataFields[] | undefined
   >(
     isSearched && router.query.search
@@ -98,19 +110,29 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
       : ''
   );
 
-  useEffect(()=>{
-    if(router.query.consulate || router.query.outcome || router.query.year || router.query.job){
+  useEffect(() => {
+    if (
+      router.query.consulate ||
+      router.query.outcome ||
+      router.query.year ||
+      router.query.job
+    ) {
       setFilteredData(undefined);
       setIsFilterMode(true);
     }
-  },[router.query.consulate, router.query.job, router.query.outcome, router.query.year]);
+  }, [
+    router.query.consulate,
+    router.query.job,
+    router.query.outcome,
+    router.query.year,
+  ]);
 
-  useEffect(()=>{
-    if(router.query.search){
+  useEffect(() => {
+    if (router.query.search) {
       setIsSearched(true);
       setSearchedData(undefined);
     }
-  },[router.query.search])
+  }, [router.query.search]);
 
   useEffect(() => {
     if (data) {
@@ -123,11 +145,11 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
     }
   }, [data]);
 
-  useEffect(()=>{
-    if(filterData){
+  useEffect(() => {
+    if (filterData) {
       setFilteredData(filterData);
     }
-  },[filterData])
+  }, [filterData]);
 
   useEffect(() => {
     if (searchData) {
@@ -137,13 +159,13 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
 
   useEffect(() => {
     if (isFilterMode && filteredData) {
-      setInterviewList(filteredData.slice(0,pageSize));
+      setInterviewList(filteredData.slice(0, pageSize));
     }
   }, [isFilterMode, filteredData]);
 
   useEffect(() => {
     if (isSearched && searchedData) {
-      setInterviewList(searchedData.slice(0,pageSize));
+      setInterviewList(searchedData.slice(0, pageSize));
     }
   }, [isSearched, searchedData]);
 
@@ -195,12 +217,14 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
 
   const onHandleClearfilters = () => {
     setIsFilterMode(false);
-    router.push({
-      pathname: router.pathname,
-      query: {},
-    },
-    undefined,
-    { shallow: true });
+    router.push(
+      {
+        pathname: router.pathname,
+        query: {},
+      },
+      undefined,
+      { shallow: true }
+    );
     //set static old data
     setInterviewList(details);
     setOffset(10);
@@ -209,19 +233,19 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
 
   const onHandleFilters = () => {
     //handle apply filters button
-  }
+  };
 
-  const handleLikeAndComment = async (id:Types.ObjectId) =>{
-    console.log("called")
-    await fetch('/api/likeandcomments',{
-      method:'PUT' ,
-      body:JSON.stringify({
+  const handleLikeAndComment = async (id: Types.ObjectId) => {
+    console.log('called');
+    await fetch('/api/likeandcomments', {
+      method: 'PUT',
+      body: JSON.stringify({
         documentId: id,
-        isComentType:false,
-        conetent:""
-      })
+        isComentType: false,
+        conetent: '',
+      }),
     });
-  }
+  };
 
   return (
     <DefaultLayout seoProps={{ title: title }}>
@@ -245,44 +269,26 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
 };
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
-  const interviewsURL = 'http://localhost:3000/api/interviewslist';
-  const consulateURL = 'http://localhost:3000/api/filtersConsulateCount';
-  const outComeURL = 'http://localhost:3000/api/filtersOutComeCount';
-  const yearsURL = 'http://localhost:3000/api/filtersYearCount';
+  const pageSize = 10;
+  const offset = '0'; // You can change this default offset value if needed
+  const dataRes = await fetchInterviewDataWithPagination(offset, pageSize);
+  const consulateRes: FilterProps[] = await fetchCitiesCount();
+  const outcomeRes: FilterProps[] = await fetchVisaOutcomesCount();
+  const yearsCountRes = await fetchYearsCount();
 
-  const [dataRes, consulateRes, outComeRes, yearRes] = await Promise.all([
-    fetch(interviewsURL),
-    fetch(consulateURL),
-    fetch(outComeURL),
-    fetch(yearsURL),
-  ]);
-
-  if (!dataRes.ok || !consulateRes.ok || !outComeRes.ok || !yearRes.ok) {
+  if (!dataRes || !consulateRes || !outcomeRes || !yearsCountRes) {
     return {
       notFound: true,
     };
   }
-
-  const [
-    data,
-    filtersConsulateCountData,
-    filterOutComeCountData,
-    filterYearCountData,
-  ] = await Promise.all([
-    dataRes.json(),
-    consulateRes.json(),
-    outComeRes.json(),
-    yearRes.json(),
-  ]);
-
   return {
     props: {
       title: 'F1 Visa Interviews',
-      details: data as InterviewDataFields[],
+      details: JSON.parse(JSON.stringify(dataRes)), 
       filtersCount: {
-        consulateCount: filtersConsulateCountData,
-        visaOutComeCount: filterOutComeCountData,
-        yearCount: filterYearCountData,
+        consulateCount: consulateRes,
+        visaOutComeCount: outcomeRes,
+        yearCount: yearsCountRes,
       },
     },
     revalidate: 60 * 60,

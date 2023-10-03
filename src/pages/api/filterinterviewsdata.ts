@@ -9,7 +9,6 @@ export default async function handler(
 ) {
   try {
     await connectDB(); // Connect to your MongoDB
-
     const consulate =
       req.query.consulate && typeof req.query.consulate === 'string'
         ? req.query.consulate

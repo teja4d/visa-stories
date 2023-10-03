@@ -1,11 +1,16 @@
-import { InterviewDataFields } from 'models/InterviewDataSchema';
+import {
+  InterviewDataFields,
+  InterviewDataModel,
+} from 'models/InterviewDataSchema';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
+
+import connectDB from '@/database/db';
 
 import InterviewExperience from '@/components/interview-details-page/interview-experience-page';
 import DefaultLayout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
+import fetchInterviewDataWithPagination from '@/utilities/intervieslistHelperFunction';
 
-import { InterviewsListProps } from '@/pages/f1visa';
 
 interface Props {
   details: InterviewDataFields | undefined;
@@ -30,12 +35,13 @@ const InterviewExperiencePage: NextPage<Props> = ({
 
 export const getStaticProps: GetStaticProps<Props> = async (context) => {
   const experienceId = context.params?.experienceId;
-  const apiUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/interviewdetails/?id=${experienceId}`;
-  
+
   try {
-    const res = await fetch(apiUrl);
-    const data: InterviewDataFields = await res.json();
-    
+    connectDB();
+    const data: InterviewDataFields | null = await InterviewDataModel.findOne({
+      _id: experienceId,
+    });
+
     if (!data) {
       return {
         notFound: true,
@@ -63,16 +69,14 @@ export const getStaticProps: GetStaticProps<Props> = async (context) => {
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const apiUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/interviewslist`;
 
   try {
-    const res = await fetch(apiUrl);
-    const data: InterviewsListProps[] = await res.json();
-
+    connectDB();
+    const data: InterviewDataFields[] = await fetchInterviewDataWithPagination('0', 10);
     if (data) {
       const paths = data.map((x) => ({
         params: {
-          experienceId: x.id.toString(),
+          experienceId: x._id.toString(),
           consulate: x.interview_details.interview_city,
           university: x.interview_details.university,
         },
@@ -82,7 +86,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
         fallback: true,
       };
     }
-    
     return {
       paths: [],
       fallback: true,

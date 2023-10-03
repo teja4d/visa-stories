@@ -1,19 +1,16 @@
 // config/db.ts
 
 import mongoose, { ConnectOptions } from 'mongoose';
-const dbULR = "mongodb+srv://visaadmin:4s0zCA4Mlv5rr16f@visa-mumbai.dyrwuc1.mongodb.net/interviews?retryWrites=true&w=majority"
 const connectDB = async () => {
   try {
-    await mongoose.connect(dbULR, {
+    await mongoose.connect(process.env.MONGO_URL || "", {
       useNewUrlParser: true,
       useUnifiedTopology: true,
-      //useCreateIndex: true,
-   //   createIndexes: true, 
     } as ConnectOptions);
-    console.log("Database connected succesfully !")
+     console.log('MongoDB connected...');
   } catch (error) {
-   // throw new Error("Error in connecting database");
-   console.log("db failed",error)
+    // throw new Error("Error in connecting database");
+    console.log("db failed", error)
   }
 };
 

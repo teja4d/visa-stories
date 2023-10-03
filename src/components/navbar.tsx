@@ -1,19 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import logo from '../../public/images/logo3.png'
+import logo from '../../public/images/logo3.png';
 
 const Navbar = () => {
-
   return (
-    <nav className="border-gray-200 bg-sky-400 w-full sticky top-0 py-2 lg:py-0 xs:py-2 z-10">
-      <div className='mx-auto flex max-w-screen-xl  items-center lg:justify-start sm:justify-between justify-between  p-1'>
-        <Link href='#' className='flex items-center mx-2'>
+    <nav className='xs:py-2 sticky top-0 z-10 w-full border-gray-200 bg-sky-400 py-2 lg:py-0'>
+      <div className='mx-auto flex max-w-screen-xl  items-center justify-between p-1 sm:justify-between  lg:justify-start'>
+        <Link href='#' className='mx-2 flex items-center'>
           <Image
             src={logo}
             alt='logo'
-            width={ 600}
-            className='cursor-pointer w-full w-max-lg'
+            width={300}
+            className='w-max-lg mx-auto my-auto cursor-pointer'
+            style={{ display: 'block' }}
           />
         </Link>
         <div
@@ -24,7 +24,7 @@ const Navbar = () => {
             <li>
               <Link
                 href='/f1visa'
-                className='block py-2 pl-3 pr-4 rounded text-blue-100 hover:bg-sky-700'
+                className='block py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500 '
               >
                 Home
               </Link>
@@ -38,19 +38,19 @@ const Navbar = () => {
               </Link>
             </li> */}
             <li>
-            <Link
+              <Link
                 href='/f1visa/commonquestions'
-                className='block  py-2 pl-3 pr-4 rounded text-blue-100 hover:bg-sky-700'
+                className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
               >
-              F1-FAQ's
+                F1-FAQ's
               </Link>
             </li>
             <li>
-            <Link
+              <Link
                 href='/f1visa/documents'
-                className='block  py-2 pl-3 pr-4 rounded text-blue-100 hover:bg-sky-700'
+                className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
               >
-               F1-Checklist
+                F1-Checklist
               </Link>
             </li>
           </ul>
