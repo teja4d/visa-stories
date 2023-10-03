@@ -7,7 +7,8 @@ const defaultMeta = {
   description: 'Discover and share visa interview experiences, tips, and advice related to USA visa applications and US universities on Visa Stories. Learn from others and prepare for your visa journey.',
   url:"https://www.visastories.com/f1visa",
   type:"website",
-  image: '/public/images/logo.png'
+  image: '/public/images/logo.png',
+  robots:""
   // Add more SEO-related properties as needed
 };
 
