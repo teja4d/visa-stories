@@ -22,6 +22,7 @@
     "@next/bundle-analyzer": "^13.3.0",
     "@types/dotenv": "^8.2.0",
     "@types/mongoose": "^5.11.97",
+    "@vercel/analytics": "^1.0.2",
     "chart.js": "^4.2.1",
     "clsx": "^1.2.1",
     "lru-cache": "^9.1.1",

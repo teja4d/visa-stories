@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import * as React from 'react';
 
 import BackToTop from '@/components/back-to-top';
@@ -18,6 +19,7 @@ export default function DefaultLayout({
     <>
     <Seo {...seoProps}/>
       <Header/>
+      <Analytics />
       {children}
       <footer>
         <BackToTop/>
