@@ -1,4 +1,4 @@
-import { InterviewDataFields } from 'models/interviewDataSchema';
+import { InterviewDataFields } from 'models/InterviewDataSchema';
 import { Types } from 'mongoose';
 import React, { useEffect, useRef, useState } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';

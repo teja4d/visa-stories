@@ -1,4 +1,4 @@
-import { InterviewDataModel } from 'models/interviewDataSchema';
+import { InterviewDataModel } from 'models/InterviewDataSchema';
 import { NextApiRequest, NextApiResponse } from 'next';
 
 import { FilterProps } from '@/lib/InterviewsdataTypes';

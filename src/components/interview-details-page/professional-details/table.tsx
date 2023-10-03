@@ -1,9 +1,9 @@
+import { EducationDetailsFields } from 'models/InterviewDataSchema';
 import React from 'react';
 
-import { EducationDetails } from '@/components/f1home/f1home';
 
 interface Props {
-  educationdetails: EducationDetails;
+  educationdetails: EducationDetailsFields;
 }
 
 function Table({ educationdetails }: Props) {

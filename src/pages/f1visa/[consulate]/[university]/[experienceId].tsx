@@ -1,4 +1,4 @@
-import { InterviewDataFields } from 'models/interviewDataSchema';
+import { InterviewDataFields } from 'models/InterviewDataSchema';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 
 import InterviewExperience from '@/components/interview-details-page/interview-experience-page';

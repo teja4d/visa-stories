@@ -1,4 +1,4 @@
-import { InterviewDataFields } from 'models/interviewDataSchema';
+import { InterviewDataFields } from 'models/InterviewDataSchema';
 import { Types } from 'mongoose';
 import { useRouter } from 'next/router';
 import React, { FC, useEffect } from 'react';

@@ -12,7 +12,7 @@ const useScrollNav = () => {
     const handleScroll = () => {
       const currentScrollPos = window.pageYOffset;
       const navbarHeight = document.querySelector('header')?.offsetHeight ?? 0;
-      const bottomNavHeight = document.querySelector('.bottom-nav')?.offsetHeight ?? 0;
+      const bottomNavHeight = 0//document.querySelector('.bottom-nav')?.off ?? 0;
 
       // Top navbar
       setShowNav(currentScrollPos < navbarHeight || currentScrollPos < prevScrollPos.current);

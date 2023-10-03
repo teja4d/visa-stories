@@ -1,4 +1,4 @@
-import { InterviewConversationDetailFields } from 'models/interviewDataSchema';
+import { InterviewConversationDetailFields } from 'models/InterviewDataSchema';
 import React, { useState } from 'react';
 
 interface Props {

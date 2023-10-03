@@ -1,7 +1,7 @@
 import {
   InterviewDataFields,
   InterviewDetailsFields,
-} from 'models/interviewDataSchema';
+} from 'models/InterviewDataSchema';
 import { Types } from 'mongoose';
 import React, { ReactElement, useState } from 'react';
 import { AiTwotoneLike } from 'react-icons/ai';

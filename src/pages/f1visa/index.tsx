@@ -1,4 +1,4 @@
-import { InterviewDataFields, InterviewDetailsFields } from 'models/interviewDataSchema';
+import { InterviewDataFields, InterviewDetailsFields } from 'models/InterviewDataSchema';
 import { Types } from 'mongoose';
 import { GetStaticProps, NextPage } from 'next';
 import { useRouter } from 'next/router';

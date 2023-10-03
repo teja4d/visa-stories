@@ -1,4 +1,4 @@
-import { EducationDetailsFields, ExamDetailsFields, JobDetailsFields } from 'models/interviewDataSchema';
+import { EducationDetailsFields, ExamDetailsFields, JobDetailsFields } from 'models/InterviewDataSchema';
 import React from 'react';
 
 type Props = {

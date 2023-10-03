@@ -1,4 +1,4 @@
-import { InterviewDataFields,InterviewDataModel } from "models/interviewDataSchema";
+import { InterviewDataFields,InterviewDataModel } from "models/InterviewDataSchema";
 import { NextApiRequest, NextApiResponse } from "next";
 
 import connectDB from "@/database/db";
