@@ -2,19 +2,13 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 
 const defaultMeta = {
-  title: 'Next.js + Tailwind CSS + TypeScript Starter',
-  siteName: 'Next.js + Tailwind CSS + TypeScript Starter',
-  description:
-    'A starter for Next.js, Tailwind CSS, and TypeScript with Absolute Import, Seo, Link component, pre-configured with Husky',
-  /** Without additional '/' on the end, e.g. https://theodorusclarence.com */
-  url: 'https://tsnext-tw.thcl.dev',
-  type: 'website',
-  robots: 'follow, index',
-  /**
-   * No need to be filled, will be populated with openGraph function
-   * If you wish to use a normal image, just specify the path below
-   */
-  image: 'https://tsnext-tw.thcl.dev/images/large-og.png',
+  title: 'Visa Stories - Share and Explore Visa Interview Experiences',
+  siteName: 'Visa Stories',
+  description: 'Discover and share visa interview experiences, tips, and advice related to USA visa applications and US universities on Visa Stories. Learn from others and prepare for your visa journey.',
+  url:"https://www.visastories.com/f1visa",
+  type:"website",
+  image: '/public/images/logo.png'
+  // Add more SEO-related properties as needed
 };
 
 export type SeoProps = {
