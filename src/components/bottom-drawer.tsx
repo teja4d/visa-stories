@@ -1,4 +1,5 @@
 import React, { ReactNode, useEffect } from 'react';
+import { BiFilter } from 'react-icons/bi';
 import { MdClose } from 'react-icons/md';
 
 type Props = {
@@ -34,11 +35,16 @@ function BottomDrawer({children,show,handleClose}:Props) {
         id='drawer-bottom-example'
         className={`${
           show ? 'sticky' : 'hidden'
-        } lg:hidden bottom-0 border-2 rounded-2xl border-gray-200 left-0 right-0 z-50 w-full transform-none overflow-y-auto bg-white p-6 pt-8 transition-transform`}
+        } lg:hidden bottom-0 rounded-t-xl border-gray-200 left-0 right-0 z-50 w-full transform-none overflow-y-auto bg-white px-6 pt-6 transition-transform`}
         tabIndex={-1}
         aria-labelledby='drawer-bottom-label'
       >
-        <h3 className='mx-2'>Filters</h3>
+        <div className="flex items-center">
+      <span className="text-3xl text-sky-400">
+        <BiFilter />
+      </span>
+         <span className='mx-2 text-lg text-sky-400'>Filters</span>
+       </div>
         <button
           onClick={handleClose}
           type='button'
@@ -46,10 +52,12 @@ function BottomDrawer({children,show,handleClose}:Props) {
           aria-controls='drawer-bottom-example'
           className='absolute right-6 z-50 top-6 inline-flex items-center rounded-sm bg-transparent p-0.5 text-sm bg-gray-200  text-gray-900 hover:bg-gray-300'
         >
-          <MdClose className="w-8 h-8 text-gray-500"/>
+          <MdClose className="w-7 h-7 text-sky-400"/>
           <span className='sr-only'>Close menu</span>
         </button>
-        {children}
+        <div className='mt-2'>
+          {children}
+        </div>
       </div>
     </>
   );

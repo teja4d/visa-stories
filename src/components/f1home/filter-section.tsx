@@ -121,7 +121,7 @@ const handleChecked = (id: number) => {
           aria-expanded={isOpen}
           onClick={toggleSection}
         >
-          <span className='font-medium text-gray-900'>{title}</span>
+          <span className='font-medium text-sky-700'>{title}</span>
           <span className='ml-6 flex items-center'>
             {/* Expand icon, show when section is closed */}
             <AiOutlinePlus className={`w-5 h-5 ${isOpen ? 'hidden' : 'block'}`} />
@@ -143,13 +143,13 @@ const handleChecked = (id: number) => {
                 name={title.toLowerCase()}
                 value={filter.value}
                 type='checkbox'
-                className='ocus:ring-0 or h-4 w-4 border-1 border-blue-400 text-blue-400 focus:ring-0'
+                className='ocus:ring-0 or h-4 w-4 border-1 text-sky-700 border-sky-700 focus:ring-0'
                 checked={filter.checked}
                 onChange={() => handleChecked(filter.id)}
               />
               <label
                 htmlFor={`filter-color-${filter.value}`}
-                className='ml-3 text-sm text-gray-600'
+                className='ml-3 text-sm text-sky-800'
               >
                 {filter.label}&nbsp;{filter.count > 0 ? '('+filter.count+')' : null}
               </label>

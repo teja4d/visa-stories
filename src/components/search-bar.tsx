@@ -69,32 +69,30 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
   }, [search]);
 
   return (
-    <form className='flex items-center mx-4 sm:mx-4 lg:mx-0 '>
+    <form className='flex items-center sm:mx-1 lg:mx-0 mx-1'>
       <label htmlFor='simple-search' className='sr-only'>
         Search
       </label>
       <div className='relative w-full'>
+      <div className='flex items-center overflow-hidden'>
         <input
           ref={searchInputRef}
           type='text'
           id='simple-search'
-          className="block w-full rounded-md border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-sky-500 focus:ring-sky-500"
+          className="block w-full rounded-l-md border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-sky-500 focus:ring-sky-500"
           placeholder='Search University Name'
           onChange={(e) => setSearch(e.target.value)}
           value={search}
-          style={{
-            transform: !isMobile && !showMobileSearch ? 'translateX(0%)' : 'translateX(0%)',
-          }}
         />
-      </div>
-      <Button
-          className='ml-2 block rounded-md border font-medium text-white text-lg'
+        <button
+          className='px-4 py-2 bg-sky-200 border rounded-r border-l-0 border-sky-300 text-sky-600 focus:border-sky-500 focus:ring-sky-500'
           onClick={handleSearchBar}
           disabled={!isEnabled}
         >
-          <FiSearch className='h-7 w-7'/>
-          <span className='sr-only'>Search</span>
-        </Button>
+          <FiSearch className='h-6 w-6' />
+        </button>
+      </div>
+    </div>
     </form>
   );
 }

@@ -1,11 +1,11 @@
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
-import { BiQuestionMark } from 'react-icons/bi';
-import { BsPlusLg } from 'react-icons/bs';
+import { BiQuestionMark, BiTask } from 'react-icons/bi';
+import { BsPlusLg, BsPlusSquare } from 'react-icons/bs';
 import { HiHome } from 'react-icons/hi';
-import { MdOutlineChecklist } from 'react-icons/md';
 
 import useScrollNav from '@/hooks/useScrollNav';
+import { AiOutlinePlusSquare } from 'react-icons/ai';
 
 function BottomNavBar() {
   const router = useRouter();
@@ -107,7 +107,7 @@ function BottomNavBar() {
     <div
       className={`${
         !showBottomNav ? 'translate-y-full' : 'translate-y-0'
-      } fixed bottom-0 left-0 z-40 h-16 w-full border-t border-gray-200 bg-sky-600 transition duration-500 ease-in-out sm:fixed lg:hidden`}
+      } fixed bottom-0 left-0 z-40 h-12 w-full border-t border-gray-200 bg-sky-600 transition duration-500 ease-in-out sm:fixed lg:hidden`}
     >
       <div className='mx-auto grid h-full max-w-full grid-cols-4'>
       <button
@@ -121,7 +121,20 @@ function BottomNavBar() {
           )}`}
         >
           <HiHome className='h-7 w-7' />
-          <span className='mt-1 text-xs'>Home</span>
+          {/* <span className='mt-1 text-xs'>Home</span> */}
+        </button>
+        <button
+          onClick={() => {
+            handleButtonClick('post');
+            handleSubmitForm();
+          }}
+          type='button'
+          className={`group inline-flex flex-col items-center justify-center rounded-sm p-1 font-medium focus:outline-none ${getButtonStyle(
+            'post'
+          )}`}
+        >
+          <BsPlusSquare className='h-6 w-6' />
+          {/* <span className='mt-1 whitespace-nowrap  text-xs'>Post</span> */}
         </button>
      <button
           onClick={() => {
@@ -133,22 +146,8 @@ function BottomNavBar() {
             'list'
           )}`}
         >
-          <MdOutlineChecklist className='h-7 w-7' />
-          <span className='mt-0.5 text-xs'>Checklist</span>
-        </button>
-
-        <button
-          onClick={() => {
-            handleButtonClick('post');
-            handleSubmitForm();
-          }}
-          type='button'
-          className={`group inline-flex flex-col items-center justify-center rounded-sm p-1 font-medium focus:outline-none ${getButtonStyle(
-            'post'
-          )}`}
-        >
-          <BsPlusLg className='h-7 w-7' />
-          <span className='mt-1 whitespace-nowrap  text-xs'>Post</span>
+          <BiTask className='h-7 w-7' />
+          {/* <span className='mt-0.5 text-xs'>Checklist</span> */}
         </button>
         <button
           onClick={() => {
@@ -161,7 +160,7 @@ function BottomNavBar() {
           )}`}
         >
           <BiQuestionMark className='h-7 w-7' />
-          <span className='mt-1 whitespace-nowrap  text-xs'>FAQ's</span>
+          {/* <span className='mt-1 whitespace-nowrap  text-xs'>FAQ's</span> */}
         </button>
       </div>
     </div>

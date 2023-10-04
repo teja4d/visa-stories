@@ -46,19 +46,19 @@ function DropDown() {
   }, [isOpen]);
   
   return (
-    <div className='flex items-center mt-1 bg-sky-400 rounded px-2 py-0.5 ' ref={dropdownButtonRef}>
+    <div className='flex items-center mt-1 px-2 py-0.5 ' ref={dropdownButtonRef}>
       <div className='relative inline-block text-left'>
         <div>
           <button
             type='button'
-            className='group inline-flex px-1 justify-center lg:text-sm sm:text-lg text-lg font-medium text-white'
+            className='group inline-flex px-1 justify-center text-sky-600'
             id='menu-button'
             aria-expanded={isOpen}
             aria-haspopup='true'
             onClick={toggleMenu}
           >
             Sort
-            <IoIosArrowDown className='-mr-1 ml-1 h-6 w-6 lg:h-5 lg:w-5 sm:h-6 sm:w-6 flex-shrink-0 text-white'/>
+            <IoIosArrowDown className='-mr-1 ml-1 mt-0.5 h-5 w-5 lg:h-5 lg:w-5 sm:h-5 sm:w-5  text-sky-400'/>
           </button>
         </div>
         <div

@@ -59,24 +59,20 @@ function InterviewsList({
       <div className='mt-2 block'>
         <SearchBar />
       </div>
-      <div className='mx-3 sm:mx-3 lg:mx-0 mt-1 flex justify-between'>
+      <div className=' mt-1 flex justify-between'>
         <button
         onClick={handleFilter}
-        className='flex sm:flex lg:hidden bg-sky-400 text-white rounded px-2 mx-1 mt-0.5'><MdOutlineFilterList className='w-7 h-7 mt-1'/><p className='mt-1.5 mx-1 text-md text-white font-semibold'>Filters</p></button>
+        className='flex sm:flex lg:hidden bg-sky-200 text-white rounded px-2 mx-1 '><MdOutlineFilterList className='w-7 text-sky-700 h-6 mt-1'/><p className='mt-1.5 mx-1 text-sky-700'>Filters</p></button>
         {!loading && showFiltersResult ? (
           <div className='mt-1 flex'>
-            <button
+            <div
               onClick={handleClearFilters}
-              className='group inline-flex items-center rounded bg-gray-300 px-2 py-0.5 text-gray-600 hover:bg-gray-300 hover:opacity-80 transition-opacity'
+              className='group inline-flex items-center roundedpx-2 py-0.'
             >
-              <AiOutlineClose className='mr-1 h-4 w-4 text-gray-500 group-hover:text-gray-800' />
-              <span className='text-xs text-gray-600 group-hover:text-gray-800'>
+              <span className='text-xs underline text-sky-700 cursor-pointer group-hover:text-sky-800 '>
                 Clear filters
               </span>
-            </button>
-            <p className='mx-2 mt-1 text-sm italic text-gray-500'>
-              {resultsFound} results found
-            </p>
+            </div>
           </div>
         ) : (
           <p></p>
