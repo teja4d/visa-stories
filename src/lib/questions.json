@@ -1,6 +1,6 @@
 
-{
-  "questions": [
+
+[
       {
           "question": "Which university/college have you been admitted to?",
           "answer": "This question verifies the authenticity of your admission to a recognized educational institution."
@@ -82,4 +82,3 @@
           "answer": "If you have work experience, providing relevant documentation helps officers understand your background and its relevance to your chosen field of study."
       }
   ]
-}

@@ -11,6 +11,7 @@ type FAQProps = {
   question:string,
   answer:string
 }
+
 function CommonFAQs({questions}:Props) {
   return (
     <div className='mt-4 post-card xs:p-3 flex-nowrap bg-white p-3 pt-6 mx-auto max-w-7xl lg:px-6 lg:pt-4'>
@@ -33,7 +34,7 @@ const FAQItem = ({ question, answer }: FAQProps) => {
         onClick={toggleAnswer}
       >
         <span className="text-lg text-start">{question}</span>
-        <span className="text-gray-600 text-lg text-sky-400">{isOpen ? '-' : <AiOutlinePlusCircle/>}</span>
+        <span className="text-lg text-sky-400">{isOpen ? '-' : <AiOutlinePlusCircle/>}</span>
       </button>
       {isOpen && (
         <div className="mt-2 px-4 py-2 bg-white ">
