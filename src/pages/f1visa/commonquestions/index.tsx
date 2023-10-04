@@ -4,10 +4,9 @@ import { Questions } from '@/lib/InterviewsdataTypes'
 
 import CommonFAQs from '@/components/commonquestions'
 import DefaultLayout from '@/components/layout/Layout'
-import MainScreen from '@/components/layout/MainScreen'
 
 interface Props {
-  questions:Questions
+  questions:Questions[]
 }
 
 const Commonquestions: NextPage<Props> = ({questions}) => {

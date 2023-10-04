@@ -46,5 +46,6 @@ export interface VisaDocument {
 }
 
 export interface Questions{
-  questions:string[]
+  question:string,
+  answer:string
 }

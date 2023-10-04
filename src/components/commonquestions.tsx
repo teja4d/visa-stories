@@ -1,14 +1,16 @@
 import React, { useState } from 'react'
-import {RxDotFilled} from 'react-icons/rx'
 
 import { Questions } from '@/lib/InterviewsdataTypes';
+import { BiPlusCircle } from 'react-icons/bi';
+import { AiOutlinePlusCircle } from 'react-icons/ai';
 
 type Props = {
-  questions:Questions
+  questions:Questions[]
 }
 
 type FAQProps = {
-  question:string
+  question:string,
+  answer:string
 }
 function CommonFAQs({questions}:Props) {
   return (
@@ -18,7 +20,7 @@ function CommonFAQs({questions}:Props) {
   )
 }
 
-const FAQItem = ({ question }:FAQProps) => {
+const FAQItem = ({ question, answer }: FAQProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleAnswer = () => {
@@ -28,23 +30,27 @@ const FAQItem = ({ question }:FAQProps) => {
   return (
     <div className="mb-4">
       <button
-        className="flex w-full justify-between items-center bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition duration-300 focus:outline-none"
+        className={`flex w-full justify-between items-center bg-white p-4 rounded shadow focus:outline-none ${isOpen ? 'border-b-2 border-blue-200' : ''}`}
         onClick={toggleAnswer}
       >
         <span className="text-lg text-start">{question}</span>
-        <span className="text-gray-600">{isOpen ? '-' : '+'}</span>
+        <span className="text-gray-600 text-lg text-sky-400">{isOpen ? '-' : <AiOutlinePlusCircle/>}</span>
       </button>
-      
+      {isOpen && (
+        <div className="mt-2 px-4 py-2 bg-white ">
+          <p className='text-gray-600'>{answer}</p>
+        </div>
+      )}
     </div>
   );
 };
 
-const FAQs = ({ faqData }:{faqData:string[]}) => {
+const FAQs = ({ faqData }:{faqData:Questions[]}) => {
   return (
     <div className="mx-auto">
       <h1 className="text-3xl font-semibold mb-8">Frequently Asked Questions</h1>
-      {faqData.map((faq:string, index:number) => (
-        <FAQItem key={index} question={faq}  />
+      {faqData.map((faq,index) => (
+        <FAQItem key={index} question={faq.question} answer={faq.answer}  />
       ))}
     </div>
   );
@@ -53,8 +59,3 @@ const FAQs = ({ faqData }:{faqData:string[]}) => {
 //export default FAQs;
 
 export default CommonFAQs;
-// {isOpen && (
-//   <div className="mt-2 px-4 py-2 bg-white rounded-lg shadow-md">
-//     {/* <p>{"Hello"}</p> */}
-//   </div>
-// )}

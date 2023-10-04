@@ -1,24 +1,85 @@
+
 {
   "questions": [
-    "Which university/college have you been admitted to?",
-    "Why did you choose this particular university/college?",
-    "What will you be studying and why did you choose this field?",
-    "How long is the duration of your course/program?",
-    "How did you decide on this specific program and why is it important for your future career goals?",
-    "Can you explain your study plan in the United States?",
-    "How will this course/program benefit your future career in India?",
-    "Can you provide proof of your academic qualifications and achievements?",
-    "How do you plan to finance your education and living expenses in the United States?",
-    "Can you provide proof of your financial ability (bank statements, sponsorship letters, etc.)?",
-    "Do you have any relatives or friends currently living in the United States?",
-    "What are your plans after completing your studies?",
-    "Do you have any ties to India that would motivate you to return after completing your studies?",
-    "Have you been involved in any extracurricular activities or community service?",
-    "Can you explain any gaps or discrepancies in your academic or employment history?",
-    "Have you taken any standardized tests like TOEFL or GRE? If yes, what were your scores?",
-    "Can you explain how you will adjust to the cultural differences and academic environment in the United States?",
-    "Have you received any scholarships or grants for your studies?",
-    "How did you learn about this university/college and the program you applied for?",
-    "Can you provide any documents related to your prior work experience, if applicable?"
+      {
+          "question": "Which university/college have you been admitted to?",
+          "answer": "This question verifies the authenticity of your admission to a recognized educational institution."
+      },
+      {
+          "question": "Why did you choose this particular university/college?",
+          "answer": "Visa officers want to ensure that your choice of institution is based on academic and career considerations."
+      },
+      {
+          "question": "What will you be studying, and why did you choose this field?",
+          "answer": "The purpose of this question is to determine if your chosen field of study aligns with your academic background and career goals."
+      },
+      {
+          "question": "How long is the duration of your course/program?",
+          "answer": "Knowing the duration of your program helps visa officers assess the reasonableness of your proposed stay in the United States."
+      },
+      {
+          "question": "How did you decide on this specific program, and why is it important for your future career goals?",
+          "answer": "Visa officers are interested in understanding your thought process behind selecting a particular program."
+      },
+      {
+          "question": "Can you explain your study plan in the United States?",
+          "answer": "This question helps officers gauge if you have a well-structured plan for your studies."
+      },
+      {
+          "question": "How will this course/program benefit your future career in India?",
+          "answer": "Visa officers want to see that you have considered the relevance of your education to your home country."
+      },
+      {
+          "question": "Can you provide proof of your academic qualifications and achievements?",
+          "answer": "This question is asked to verify your academic background."
+      },
+      {
+          "question": "How do you plan to finance your education and living expenses in the United States?",
+          "answer": "Visa officers want to ensure that you have a well-thought-out financial plan to cover both tuition fees and living expenses during your studies."
+      },
+      {
+          "question": "Can you provide proof of your financial ability (bank statements, sponsorship letters, etc.)?",
+          "answer": "Officers may request financial documents, such as bank statements and sponsorship letters, to confirm that you have the necessary financial resources to support yourself while studying in the United States."
+      },
+      {
+          "question": "Do you have any relatives or friends currently living in the United States?",
+          "answer": "Knowing if you have close ties in the U.S. helps officers assess your intent to return to your home country after completing your studies."
+      },
+      {
+          "question": "What are your plans after completing your studies?",
+          "answer": "This question aims to understand your post-graduation intentions."
+      },
+      {
+          "question": "Do you have any ties to India that would motivate you to return after completing your studies?",
+          "answer": "This question helps officers assess your commitment to your home country."
+      },
+      {
+          "question": "Have you been involved in any extracurricular activities or community service?",
+          "answer": "Participation in extracurricular activities and community service reflects your character, leadership skills, and commitment to personal growth."
+      },
+      {
+          "question": "Can you explain any gaps or discrepancies in your academic or employment history?",
+          "answer": "Officers look for consistency and honesty in your responses."
+      },
+      {
+          "question": "Have you taken any standardized tests like TOEFL or GRE? If yes, what were your scores?",
+          "answer": "Standardized test scores, such as TOEFL or GRE, are used to verify your language proficiency and academic qualifications."
+      },
+      {
+          "question": "Can you explain how you will adjust to the cultural differences and academic environment in the United States?",
+          "answer": "This question assesses your preparedness to adapt to a new cultural and academic setting."
+      },
+      {
+          "question": "Have you received any scholarships or grants for your studies?",
+          "answer": "Officers may inquire about scholarships or grants to assess your financial stability."
+      },
+      {
+          "question": "How did you learn about this university/college and the program you applied for?",
+          "answer": "Knowing how you discovered your chosen institution and program helps officers verify your research efforts."
+      },
+      {
+          "question": "Can you provide any documents related to your prior work experience, if applicable?",
+          "answer": "If you have work experience, providing relevant documentation helps officers understand your background and its relevance to your chosen field of study."
+      }
   ]
 }
