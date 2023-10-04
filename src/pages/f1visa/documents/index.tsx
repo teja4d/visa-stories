@@ -20,7 +20,9 @@ const Documents: NextPage<Props> = ({details}) => {
           leftSideChildren={<></>}
           rightSideChildren={<></>}
           centerSideChildren={<CheckList
-            details={details} />}
+          details={details} />}
+          noLeftSideChildren
+          noRightSideChildren
         />
       </DefaultLayout>
     </>

@@ -42,7 +42,7 @@ const Navbar = () => {
                 href='/f1visa/commonquestions'
                 className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
               >
-                F1-FAQ's
+                FAQ's
               </Link>
             </li>
             <li>
@@ -50,7 +50,7 @@ const Navbar = () => {
                 href='/f1visa/documents'
                 className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
               >
-                F1-Checklist
+                Checklist
               </Link>
             </li>
           </ul>

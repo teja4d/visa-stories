@@ -134,7 +134,7 @@ function BottomNavBar() {
           )}`}
         >
           <MdOutlineChecklist className='h-7 w-7' />
-          <span className='mt-0.5 text-xs'>F1-Checklist</span>
+          <span className='mt-0.5 text-xs'>Checklist</span>
         </button>
 
         <button
@@ -161,7 +161,7 @@ function BottomNavBar() {
           )}`}
         >
           <BiQuestionMark className='h-7 w-7' />
-          <span className='mt-1 whitespace-nowrap  text-xs'>F1-FAQ's</span>
+          <span className='mt-1 whitespace-nowrap  text-xs'>FAQ's</span>
         </button>
       </div>
     </div>
