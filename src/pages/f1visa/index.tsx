@@ -284,7 +284,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
   return {
     props: {
       title: 'F1 Visa Interviews',
-      details: JSON.parse(JSON.stringify(dataRes)), 
+      details: JSON.parse(JSON.stringify(dataRes)),
       filtersCount: {
         consulateCount: consulateRes,
         visaOutComeCount: outcomeRes,

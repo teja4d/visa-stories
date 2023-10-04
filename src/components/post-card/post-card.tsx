@@ -14,6 +14,7 @@ import Conversation from '@/components/interview-details-page/conversation';
 import Scorecard from '@/components/interview-details-page/score-card';
 import ToastNotification from '@/components/toast-notification';
 import Stamps from '@/elements/stamps/stamps';
+import formatDateToDDMMYYYY from '@/utilities/formatDate';
 
 type Props = {
   details: InterviewDataFields;
@@ -105,14 +106,6 @@ function PostCard({ details, children,handleLikeAndComment }: Props) {
               <span className=''>{interview_details?.university}</span>
             </div>
             <div className='mt-2 flex text-sm text-gray-500'>
-              <BiCalendar className='h-5 w-5' />
-              <p className='mx-2 text-sm leading-6 lg:text-sm '>
-                {
-                  new Date(interview_details?.interview_date)
-                    .toISOString()
-                    .split('T')[0]
-                }{' '}
-              </p>
               <HiOutlineBuildingOffice2 className='ml-1 h-5 w-5 ' />
               <p className='mx-1 max-w-md text-sm leading-6 lg:text-sm'>
                 {interview_details?.interview_city === '0'
@@ -131,7 +124,7 @@ function PostCard({ details, children,handleLikeAndComment }: Props) {
         >
           {interview_details?.interview_outcome}
         </span> */}
-        <Stamps type={interview_details?.interview_outcome === 'Approved' ? 'approved' : 'rejected'}/>
+        <Stamps date={formatDateToDDMMYYYY(interview_details?.interview_date)} type={interview_details?.interview_outcome === 'Approved' ? 'approved' : 'rejected'}/>
       </div>
       <hr className='my-2' />
       <div className='px-2'>

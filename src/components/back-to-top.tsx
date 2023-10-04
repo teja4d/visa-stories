@@ -25,16 +25,15 @@ function BackToTop() {
     if (window.navigator.vibrate) {
       window.navigator.vibrate(8);
     }
-    }
+  }
 
   return (
     <button
-      className={`fixed bottom-20 lg:hidden right-10 z-50  text-white ${
-        isVisible ? "block" : "hidden"
-      }`}
+      className={`fixed bottom-20 lg:hidden right-10 z-50  text-white ${isVisible ? "block" : "hidden"
+        }`}
       onClick={scrollToTop}
     >
-      <BsArrowUpCircle className='text-sky-500' size={50}/>
+      <BsArrowUpCircle className='text-sky-500' size={50} />
     </button>
   );
 }
