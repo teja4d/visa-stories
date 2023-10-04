@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
+import { AiOutlinePlusCircle } from 'react-icons/ai';
 
 import { Questions } from '@/lib/InterviewsdataTypes';
-import { BiPlusCircle } from 'react-icons/bi';
-import { AiOutlinePlusCircle } from 'react-icons/ai';
 
 type Props = {
   questions:Questions[]
@@ -15,7 +14,7 @@ type FAQProps = {
 function CommonFAQs({questions}:Props) {
   return (
     <div className='mt-4 post-card xs:p-3 flex-nowrap bg-white p-3 pt-6 mx-auto max-w-7xl lg:px-6 lg:pt-4'>
-       <FAQs faqData={questions.questions}></FAQs>
+       <FAQs faqData={questions}></FAQs>
   </div> 
   )
 }
