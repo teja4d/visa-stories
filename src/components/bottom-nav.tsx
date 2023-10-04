@@ -109,7 +109,7 @@ function BottomNavBar() {
         !showBottomNav ? 'translate-y-full' : 'translate-y-0'
       } fixed bottom-0 left-0 z-40 h-16 w-full border-t border-gray-200 bg-sky-600 transition duration-500 ease-in-out sm:fixed lg:hidden`}
     >
-      <div className='mx-auto grid h-full max-w-lg grid-cols-4'>
+      <div className='mx-auto grid h-full max-w-full grid-cols-4'>
       <button
           onClick={() => {
             handleButtonClick('home');

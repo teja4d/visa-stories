@@ -17,7 +17,7 @@ const Navbar = () => {
           />
         </Link>
         <div
-          className='hidden w-full items-center justify-center md:order-1 md:flex md:w-auto'
+          className='hidden w-full items-center justify-center lg:order-1 lg:flex lg:w-auto'
           id='mobile-menu-language-select'
         >
           <ul className='ml-10 flex flex-col rounded-lg border border-gray-100 p-4 font-medium md:flex-row md:space-x-8 md:border-0 md:p-0'>
