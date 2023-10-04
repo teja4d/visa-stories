@@ -4,7 +4,7 @@ import connectDB from "@/database/db";
 
 async function fetchInterviewDataWithPagination(offset: string, pageSize: number): Promise<InterviewDataFields[]> {
   try {
-    await connectDB(); // Connect to your MongoDB
+        await connectDB(); // Connect to your MongoDB
     // Use Mongoose to fetch data from MongoDB with pagination
     const interviewsList = await InterviewDataModel
       .find()

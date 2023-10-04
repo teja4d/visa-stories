@@ -7,7 +7,6 @@ import connectDB from '@/database/db';
 async function fetchYearsCount(): Promise<FilterProps[]> {
   try {
     await connectDB(); // Connect to your MongoDB
-
     // Fetch interview data from MongoDB
     const interviewDataList = await InterviewDataModel.find();
 

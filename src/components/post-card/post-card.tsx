@@ -13,6 +13,7 @@ import { HiOutlineBuildingOffice2 } from 'react-icons/hi2';
 import Conversation from '@/components/interview-details-page/conversation';
 import Scorecard from '@/components/interview-details-page/score-card';
 import ToastNotification from '@/components/toast-notification';
+import Stamps from '@/elements/stamps/stamps';
 
 type Props = {
   details: InterviewDataFields;
@@ -121,7 +122,7 @@ function PostCard({ details, children,handleLikeAndComment }: Props) {
             </div>
           </div>
         </div>
-        <span
+        {/* <span
           className={`xs:px-2 inline-block h-full rounded px-2 py-0.5 text-sm font-medium uppercase tracking-wider sm:text-sm lg:px-4 lg:py-1 lg:text-sm ${
             interview_details?.interview_outcome === 'Approved'
               ? 'bg-green-100  text-green-700'
@@ -129,7 +130,8 @@ function PostCard({ details, children,handleLikeAndComment }: Props) {
           }`}
         >
           {interview_details?.interview_outcome}
-        </span>
+        </span> */}
+        <Stamps type={interview_details?.interview_outcome === 'Approved' ? 'approved' : 'rejected'}/>
       </div>
       <hr className='my-2' />
       <div className='px-2'>

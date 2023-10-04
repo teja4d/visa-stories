@@ -24,6 +24,7 @@
     "@types/mongoose": "^5.11.97",
     "@vercel/analytics": "^1.0.2",
     "chart.js": "^4.2.1",
+    "classnames": "^2.3.2",
     "clsx": "^1.2.1",
     "lru-cache": "^9.1.1",
     "mongoose": "^7.5.3",
