@@ -2,12 +2,6 @@ import { useRouter } from 'next/router';
 import { useEffect,useRef, useState } from 'react';
 import { FiSearch } from 'react-icons/fi';
 
-import useScrollNav from '@/hooks/useScrollNav';
-
-import Button from '@/components/buttons/Button';
-
-import useMobile from '../hooks/useMobile';
-
 interface Props {
   handleSearch?: (searchText: string) => void;
   handleSearchMobileClick?: () => void;
@@ -17,25 +11,7 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
   const [search, setSearch] = useState<string>('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [isEnabled, setIsEnabled] = useState(false);
-  const [showMobileSearch, setMobileSearch] = useState(false);
   const router = useRouter();
-  const isMobile = useMobile();
-  const [showInputField,_] = useScrollNav();
-
-  // useEffect(()=>{
-  //   if(!showInputField){
-  //     if(searchInputRef.current){
-  //       searchInputRef.current.style.transform = 'translateY(-100%)';
-  //      // setMobileSearch(false);
-  //       //remove the field
-  //       // setTimeout(()=>{
-  //       //   setMobileSearch(false);
-  //       // }
-  //       // ,300)
-  //       //clearn timeout
-  //     }
-  //   }
-  // },[showInputField])
 
   // from URL check query search, if true focus the search bar
   useEffect(() => {
@@ -79,7 +55,7 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
           ref={searchInputRef}
           type='text'
           id='simple-search'
-          className="block w-full rounded-l-md border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-sky-500 focus:ring-sky-500"
+          className="block w-full rounded-l border border-gray-300 bg-gray-50 px-4 text-gray-900 focus:border-sky-500 focus:ring-sky-500"
           placeholder='Search University Name'
           onChange={(e) => setSearch(e.target.value)}
           value={search}

@@ -32,7 +32,6 @@ function InterviewsList({
   showFiltersResult,
   handleClearFilters,
   handleFilter,
-  resultsFound,
   handleLikeAndComment
 }: Props) {
   useScrollMemory();

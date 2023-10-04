@@ -236,7 +236,6 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
   };
 
   const handleLikeAndComment = async (id: Types.ObjectId) => {
-    console.log('called');
     await fetch('/api/likeandcomments', {
       method: 'PUT',
       body: JSON.stringify({
