@@ -13,11 +13,7 @@ interface Props {
 const Commonquestions: NextPage<Props> = ({questions}) => {
   return (
     <DefaultLayout seoProps={{title:"F1 visa common questions"}}>
-      <MainScreen
-        leftSideChildren={<></>}
-        centerSideChildren={<CommonFAQs questions={questions}/>}
-        rightSideChildren={<></>}
-      />
+      <CommonFAQs questions={questions}/>
     </DefaultLayout>
   )
 }
@@ -33,4 +29,4 @@ export const getStaticProps: GetStaticProps = async () => {
   }
 }
 
-export default Commonquestions
+export default Commonquestions;

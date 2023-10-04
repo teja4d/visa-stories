@@ -16,12 +16,8 @@ const Documents: NextPage<Props> = ({details}) => {
       <DefaultLayout
       seoProps={{title:"f1 visa documents"}}
       >
-        <MainScreen
-          leftSideChildren={<></>}
-          rightSideChildren={<></>}
-          centerSideChildren={<CheckList
-          details={details} />}
-        />
+        <CheckList
+          details={details} />
       </DefaultLayout>
     </>
   );

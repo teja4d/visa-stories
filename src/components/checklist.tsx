@@ -1,31 +1,30 @@
-import React from 'react'
-import { BsCheck2, BsCheckCircle, BsCheckCircleFill } from 'react-icons/bs'
+import React from 'react';
 
-import { VisaDocuments } from '@/lib/InterviewsdataTypes'
+import { VisaDocuments } from '@/lib/InterviewsdataTypes';
 
 type Props = {
-  details:VisaDocuments[]
+  details: VisaDocuments[];
+};
+
+function CheckList({ details }: Props) {
+  return (
+    <div className="mt-4 max-w-7xl mx-auto bg-white p-4 rounded">
+      <h1 className="text-3xl font-semibold mb-6">F1 Visa Checklist</h1>
+      {details.map((x) => (
+        <div className="mb-4" key={x.id}>
+        <h2 className="text-lg font-semibold text-gray-700 mb-2">{x.documentName}</h2>
+          <ul className="max-w-md space-y-2 text-gray-700 list-inside">
+            {x.documentsList.map((y,i) => (
+              <li className="flex items-center px-4" key={y.id}>
+                {/* <TiDocumentText className="text-green-500 text-xl mr-2" /> */}
+                <span>{i+1}. {y.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
 }
 
-function CheckList({details}: Props) {
-  return (
-    <div className='mt-4 post-card xs:border-0 xs:p-3 flex-nowrap rounded border-0 border-gray-300 bg-white p-3 pt-6 lg:border lg:px-6 lg:pt-4'>
-    <h2 className='text-center text-gray-700'>F1 Visa checklist</h2>
-    <hr></hr>
-    {details.map((x) => (
-      <div className='m-2 flex flex-col justify-center rounded border-0 sm:border-0 lg:bg-white sm:bg-gray-100 p-2 lg:px-3 lg:block' key={x.id}>
-        <h2 className="mb-2 text-lg text-center underline font-semibold text-gray-500">{x.documentName}</h2>
-        <ul className="max-w-md space-y-1 text-gray-500 list-inside">
-          {x.documentsList.map((y) => (
-            <li className="flex items-center whitespace-nowrap" key={y.id}>
-              <BsCheck2 color='green' className='text-xl mx-2' />
-              {y.label}
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>  
-)
-}
 export default CheckList;

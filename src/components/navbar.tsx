@@ -39,18 +39,18 @@ const Navbar = () => {
             </li> */}
             <li>
               <Link
-                href='/f1visa/commonquestions'
-                className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
-              >
-                FAQ's
-              </Link>
-            </li>
-            <li>
-              <Link
                 href='/f1visa/documents'
                 className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
               >
                 Checklist
+              </Link>
+            </li>
+            <li>
+              <Link
+                href='/f1visa/commonquestions'
+                className='block  py-2 pl-3 pr-4 text-blue-100 hover:bg-sky-500'
+              >
+                FAQ's
               </Link>
             </li>
           </ul>

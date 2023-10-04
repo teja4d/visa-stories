@@ -16,7 +16,7 @@ export default function DefaultLayout({
   seoProps
 }: DefaultLayoutProps) {
   return (
-    <>
+    <div className='mx-auto'>
     <Seo {...seoProps}/>
       <Header/>
       <Analytics />
@@ -25,6 +25,6 @@ export default function DefaultLayout({
         <BackToTop/>
         <BottomNavBar />
       </footer>
-    </>
+    </div>
   );
 }

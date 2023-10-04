@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {RxDotFilled} from 'react-icons/rx'
 
 import { Questions } from '@/lib/InterviewsdataTypes';
@@ -7,30 +7,54 @@ type Props = {
   questions:Questions
 }
 
+type FAQProps = {
+  question:string
+}
 function CommonFAQs({questions}:Props) {
   return (
-    <div className='mt-4 post-card xs:border-0 xs:p-3 flex-nowrap rounded border-0 border-gray-300 bg-white p-3 pt-6 lg:border lg:px-6 lg:pt-4'>
-    <h2 className='text-center text-gray-700'>F1 common visa questions</h2>
-    <hr></hr>
-      <div className='m-2 flex flex-col align-top rounded border-0 sm:border-0 lg:bg-white sm:bg-gray-100 p-2 lg:px-3 lg:block' >
-        <ul className=" space-y-1 text-gray-500 list-inside">
-          {questions.questions.map((y,i) => (
-           <React.Fragment key={i}>
-            <li className="flex items-center py-1" >
-             <span>
-               <RxDotFilled color='green' className='text-xl mx-2' />
-             </span>
-            <span>
-            {y}
-            </span>
-            </li>
-            <hr></hr>
-           </React.Fragment>
-          ))}
-        </ul>
-      </div>
+    <div className='mt-4 post-card xs:p-3 flex-nowrap bg-white p-3 pt-6 mx-auto max-w-7xl lg:px-6 lg:pt-4'>
+       <FAQs faqData={questions.questions}></FAQs>
   </div> 
   )
 }
 
+const FAQItem = ({ question }:FAQProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleAnswer = () => {
+    setIsOpen(!isOpen);
+  };
+
+  return (
+    <div className="mb-4">
+      <button
+        className="flex w-full justify-between items-center bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition duration-300 focus:outline-none"
+        onClick={toggleAnswer}
+      >
+        <span className="text-lg text-start">{question}</span>
+        <span className="text-gray-600">{isOpen ? '-' : '+'}</span>
+      </button>
+      
+    </div>
+  );
+};
+
+const FAQs = ({ faqData }:{faqData:string[]}) => {
+  return (
+    <div className="mx-auto">
+      <h1 className="text-3xl font-semibold mb-8">Frequently Asked Questions</h1>
+      {faqData.map((faq:string, index:number) => (
+        <FAQItem key={index} question={faq}  />
+      ))}
+    </div>
+  );
+};
+
+//export default FAQs;
+
 export default CommonFAQs;
+// {isOpen && (
+//   <div className="mt-2 px-4 py-2 bg-white rounded-lg shadow-md">
+//     {/* <p>{"Hello"}</p> */}
+//   </div>
+// )}
