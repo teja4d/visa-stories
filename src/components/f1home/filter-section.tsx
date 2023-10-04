@@ -116,7 +116,7 @@ const handleChecked = (id: number) => {
       <h3 className='flow-root'>
         <button
           type='button'
-          className='flex w-full items-center justify-between py-1 text-sm text-blue-400 hover:text-white-500'
+          className='flex w-full whitespace-nowrap items-center justify-between py-1 text-sm text-blue-400 hover:text-white-500'
           aria-controls='filter-section-0'
           aria-expanded={isOpen}
           onClick={toggleSection}
