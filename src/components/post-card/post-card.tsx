@@ -100,10 +100,9 @@ function PostCard({ details, children, fullpage=false }: Props) {
         <Conversation conversation={conversations} showfull={fullpage} />
       </div>
       <hr className='my-1'></hr>
-      <div onClick={() => handleShare(details.interview_details)} className='flex justify-center transition duration-200 hover:bg-gray-200 focus:outline-none'>
+      <div onClick={() => handleShare(details.interview_details)} className='flex justify-center transition duration-200 hover:bg-sky-100 focus:outline-none'>
       <button
-          
-          className='flex items-center  space-x-2 p-1 px-2 font-medium'
+          className='flex items-center  space-x-2 p-1 px-2'
         >
           <FiShare2 className='text-gray-500' />
           <p className='text-gray-500'>Share</p>
