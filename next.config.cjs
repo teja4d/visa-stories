@@ -27,15 +27,6 @@ const nextConfig = {
     });
     return config;
   },
-  pwa: {
-    dest: 'public',
-  },
-};
-
-export default withPWA(withBundleAnalyzer(nextConfig), {
-  pwa: {
-    dest: 'public',
-  },
   async redirects() {
     return [
       {
@@ -45,4 +36,10 @@ export default withPWA(withBundleAnalyzer(nextConfig), {
       },
     ];
   }
+};
+
+export default withPWA(withBundleAnalyzer(nextConfig), {
+  pwa: {
+    dest: 'public',
+  },
 });
