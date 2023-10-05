@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 import { FilterProps } from "@/lib/InterviewsdataTypes";
 
@@ -50,7 +50,8 @@ const handleJobFilter = (filters:FilterProps[]|undefined) =>{
   setJobFilterChecked(filters);
 }
 
-const handleApplyFilters = () =>{
+const handleApplyFilters = (e:FormEvent) =>{
+  e.preventDefault();
   if(!consulateFilterChecked && !jobFilterChecked
      &&!visaOutComeFilterChecked && !yearFilterChecked){
     return;
@@ -73,7 +74,7 @@ const handleApplyFilters = () =>{
 }
 //"We're currently collecting visa experiences from students like you. Share your F1 visa interview experience soon and help others in their journey. Explore existing experiences for valuable insights. Stay tuned for updates on the submission feature. Thank you for your support!"
   return (
-    <form className='sticky bottom-4 flex flex-col justify-center rounded border-0 lg:border lg:border-gray-300 sm:border-0 lg:bg-white sm:bg-gray-100 p-2 lg:px-3 lg:block '>
+    <form  className='sticky bottom-4 flex flex-col justify-center rounded border-0 lg:border lg:border-gray-300 sm:border-0 lg:bg-white sm:bg-gray-100 p-2 lg:px-3 lg:block ' onSubmit={handleApplyFilters}>
       <FilterSection
         checkedFilters={handleConsulateFilter}
         title='Consulute'
@@ -102,7 +103,7 @@ const handleApplyFilters = () =>{
         name='job'
         key='job'
       />
-      <Button className="text-center my-2 sm:p-2 lg:p-0.5 inline-block w-full" onClick={handleApplyFilters} disabled={isApplyDisabled} > Apply Filters</Button>
+      <Button className="text-center my-2 sm:p-2 lg:p-0.5 inline-block w-full" type="submit" disabled={isApplyDisabled} > Apply Filters</Button>
     </form>
   );
 };
