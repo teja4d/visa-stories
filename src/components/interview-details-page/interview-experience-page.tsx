@@ -29,10 +29,10 @@ const InterviewExperience: FC<Props> = ({ details }: Props) => {
           <div className='px-3'>
           <button
             onClick={handleBack}
-            className='mx-1 flex rounded bg-sky-200 p-1 text-white'
+            className='mx-1 hover:bg-primary-400 hover:text-white flex text-sky-700 rounded bg-sky-200 p-1 '
           >
-           <IoArrowBackOutline className='text-xl pt-0.5 text-sky-700' />
-          <p className='mx-1 text-sky-700'>Back</p>
+           <IoArrowBackOutline className='text-xl pt-1' />
+          <p className='mx-1'>Back</p>
           </button>
           </div>
           <PostCard fullpage details={details} handleLikeAndComment={()=>{console.log('clicked')}}>

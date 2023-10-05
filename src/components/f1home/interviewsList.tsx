@@ -65,10 +65,10 @@ function InterviewsList({
       <div className=' mt-1 flex justify-between'>
         <button
           onClick={handleFilter}
-          className='mx-1 flex rounded bg-sky-200 px-2 text-white sm:flex lg:hidden'
+          className='mx-1 flex rounded hover:bg-primary-400 text-sky-700 hover:text-white bg-sky-200 px-2  sm:flex lg:hidden'
         >
-          <MdOutlineFilterList className='mt-1 h-6 w-7 text-sky-700' />
-          <p className='mx-1 mt-1.5 text-sky-700'>Filters</p>
+          <MdOutlineFilterList className='mt-1 h-6 w-7 ' />
+          <p className='mx-1 mt-1.5'>Filters</p>
         </button>
         {!loading && showFiltersResult ? (
           <div className='mt-1 flex'>
