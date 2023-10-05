@@ -51,14 +51,14 @@ function DropDown() {
         <div>
           <button
             type='button'
-            className='group inline-flex px-1 justify-center text-sky-600'
+            className='group inline-flex px-1 text-lg justify-center text-sky-600'
             id='menu-button'
             aria-expanded={isOpen}
             aria-haspopup='true'
             onClick={toggleMenu}
           >
-            Sort
-            <IoIosArrowDown className='-mr-1 ml-1 mt-0.5 h-5 w-5 lg:h-5 lg:w-5 sm:h-5 sm:w-5  text-sky-400'/>
+            sort
+            <IoIosArrowDown className='-mr-1 ml-1 mt-0.5 h-6 w-5 lg:h-6 lg:w-5 sm:h-6 sm:w-5  text-sky-400'/>
           </button>
         </div>
         <div

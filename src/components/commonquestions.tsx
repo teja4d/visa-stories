@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AiOutlinePlusCircle } from 'react-icons/ai';
+import { AiOutlineMinus, AiOutlinePlusCircle } from 'react-icons/ai';
 
 import { Questions } from '@/lib/InterviewsdataTypes';
 
@@ -34,7 +34,7 @@ const FAQItem = ({ question, answer }: FAQProps) => {
         onClick={toggleAnswer}
       >
         <span className="text-lg text-start">{question}</span>
-        <span className="text-lg text-sky-400">{isOpen ? '-' : <AiOutlinePlusCircle/>}</span>
+        <div className="text-2xl p-1 text-sky-400">{isOpen ? <AiOutlineMinus/> : <AiOutlinePlusCircle/>}</div>
       </button>
       {isOpen && (
         <div className="mt-2 px-4 py-2 bg-white ">

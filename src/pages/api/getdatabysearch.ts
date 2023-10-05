@@ -16,17 +16,8 @@ export default async function handler(
     const universitiesList = await InterviewDataModel.find({
       'interview_details.university': { $regex: searchKey, $options: 'i' }, // Case-insensitive search
     });
-
     // Check if any universities match the search criteria
-    if (universitiesList.length > 0) {
-      const formattedUniversitiesList = universitiesList.map((item) => ({
-        _id: item._id.toString(), // Convert ObjectId to string
-        interview_details: item.interview_details as InterviewDataFields['interview_details'],
-      }));
-      res.status(200).json(formattedUniversitiesList);
-    } else {
-      res.status(404).json({ message: 'No matching universities found' });
-    }
+      res.status(200).json(universitiesList);
   } catch (error) {
     console.error('Error fetching data:', error);
     res.status(500).json({ message: 'Internal server error' });
