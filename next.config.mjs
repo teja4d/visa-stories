@@ -9,9 +9,7 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   images: {
-    domains: [
-      'res.cloudinary.com',
-    ],
+    domains: ['res.cloudinary.com'],
   },
   webpack(config) {
     config.module.rules.push({
@@ -38,13 +36,13 @@ const nextConfig = {
       },
     ];
   },
-  pwa:{
-    dest:'public'
-  }
+  pwa: {
+    dest: 'public',
+  },
 };
 
-export default withBundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true',
+export default withPWA(withBundleAnalyzer(nextConfig), {
+  pwa: {
+    dest: 'public',
+  },
 });
-
-withPWA(nextConfig);

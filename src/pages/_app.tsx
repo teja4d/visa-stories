@@ -16,7 +16,7 @@ import '@/styles/colors.css';
 function MyApp({ Component, pageProps }: AppProps) {
   
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/service-worker.js')
+    window.navigator.serviceWorker.register('/service-worker.js')
       .then((registration) => {
         console.log('Service Worker registered with scope:', registration.scope);
       })

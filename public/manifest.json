@@ -3,7 +3,7 @@
   "name": "VisaStories",
   "short_name": "VisaStories",
   "description": "Explore USA F1 visa interviews",
-  "start_url": "/",
+  "start_url": "/f1visa",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#007bff",

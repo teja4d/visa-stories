@@ -14,8 +14,8 @@ const InterviewExperience: FC<Props> = ({ details }: Props) => {
 
   const handleBack = () => {
     //vibrate
-    if (navigator.vibrate) {
-      navigator.vibrate(5);
+    if (window.navigator.vibrate) {
+      window.navigator.vibrate(5);
     }
     router.back();
   };

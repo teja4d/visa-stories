@@ -47,12 +47,12 @@ function PostCard({ details, children, fullpage=false }: Props) {
     };
 
     try {
-      if(navigator.share){
-        await navigator.share(shareData);
+      if(window.navigator.share){
+        await window.navigator.share(shareData);
       }
       else{
         //copy url to clip board
-        await navigator.clipboard.writeText(shareData.url);
+        await window.navigator.clipboard.writeText(shareData.url);
         setIsCopied(true);
       }
     } catch (error) {
