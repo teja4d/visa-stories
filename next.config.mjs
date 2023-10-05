@@ -3,11 +3,6 @@ import withPWA from 'next-pwa';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pwa: {
-    dest: 'public', // Specify the output directory for PWA-related files
-    register:true,
-    skipWaiting: true,
-  },
   eslint: {
     dirs: ['src'],
   },
@@ -48,3 +43,4 @@ const nextConfig = {
 export default withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 })(nextConfig);
+
