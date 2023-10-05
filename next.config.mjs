@@ -1,15 +1,20 @@
-import withBundleAnalyzer from '@next/bundle-analyzer';
+import withBundleAnalyzer  from '@next/bundle-analyzer';
 import withPWA from 'next-pwa';
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig = withPWA({
+  pwa: {
+    dest: 'public', // Specify the output directory for PWA-related files
+  },
   eslint: {
     dirs: ['src'],
   },
   reactStrictMode: true,
   swcMinify: true,
   images: {
-    domains: ['res.cloudinary.com'],
+    domains: [
+      'res.cloudinary.com',
+    ],
   },
   webpack(config) {
     config.module.rules.push({
@@ -35,12 +40,9 @@ const nextConfig = {
         permanent: true, // Set this to true if it's a permanent redirect (HTTP 301)
       },
     ];
-  }
-};
+  },
+});
 
-export default withPWA(withBundleAnalyzer(nextConfig),{
-  pwa:{
-    dest:'public',
-    register: true,
-  }
-})
+export default withBundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true',
+})(nextConfig);
