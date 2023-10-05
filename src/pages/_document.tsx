@@ -10,8 +10,8 @@ export default function Document() {
           type='font/woff2'
           crossOrigin='anonymous'
         />
-         <link rel="manifest" href="/public/manifest.json" />
-         <link rel="apple-touch-icon" href="/public/ios/60.png"></link>
+         <link rel="manifest" href="/manifest.json" />
+         <link rel="apple-touch-icon" href="/40.png"></link>
       </Head>
       <body>
         <Main />

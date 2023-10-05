@@ -5,6 +5,8 @@ import withPWA from 'next-pwa';
 const nextConfig = withPWA({
   pwa: {
     dest: 'public', // Specify the output directory for PWA-related files
+    regiater:true,
+    skipWaiting: true,
   },
   eslint: {
     dirs: ['src'],
