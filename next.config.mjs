@@ -41,5 +41,6 @@ const nextConfig = {
 export default withPWA(withBundleAnalyzer(nextConfig), {
   pwa: {
     dest: 'public',
+    register:true
   },
 });
