@@ -1,4 +1,4 @@
-const cacheName = 'v1'
+const cacheName = 'v1';
 
 const cacheClone = async (e) => {
   const res = await fetch(e.request);
@@ -19,6 +19,20 @@ const fetchEvent = () => {
   });
 };
 
-
+// Add an "install" event listener
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    // Perform any necessary setup tasks here
+    // You can cache initial assets or do other setup work
+    // For example:
+    caches.open(cacheName).then((cache) => {
+      return cache.addAll([
+        //'/path/to/asset1',
+        //'/path/to/asset2',
+        // Add more assets to cache as needed
+      ]);
+    })
+  );
+});
 
 fetchEvent();
