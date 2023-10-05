@@ -27,15 +27,6 @@ const nextConfig = {
     });
     return config;
   },
-  async redirects() {
-    return [
-      {
-        source: '/',
-        destination: '/f1visa',
-        permanent: true, // Set this to true if it's a permanent redirect (HTTP 301)
-      },
-    ];
-  },
   pwa: {
     dest: 'public',
   },
@@ -45,4 +36,13 @@ export default withPWA(withBundleAnalyzer(nextConfig), {
   pwa: {
     dest: 'public',
   },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/f1visa',
+        permanent: true, // Set this to true if it's a permanent redirect (HTTP 301)
+      },
+    ];
+  }
 });
