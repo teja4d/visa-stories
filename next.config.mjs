@@ -2,7 +2,7 @@ import withBundleAnalyzer  from '@next/bundle-analyzer';
 import withPWA from 'next-pwa';
 
 /** @type {import('next').NextConfig} */
-const nextConfig = withPWA({
+const nextConfig = {
   pwa: {
     dest: 'public', // Specify the output directory for PWA-related files
     register:true,
@@ -43,7 +43,7 @@ const nextConfig = withPWA({
       },
     ];
   },
-});
+}
 
 export default withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
