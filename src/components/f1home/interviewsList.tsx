@@ -22,7 +22,7 @@ type Props = {
   handleFilter: () => void;
   showFiltersResult: boolean;
   resultsFound?: number;
-  handleLikeAndComment:(id:Types.ObjectId) => void
+  handleLikeAndComment: (id: Types.ObjectId) => void;
 };
 
 function InterviewsList({
@@ -32,8 +32,7 @@ function InterviewsList({
   showFiltersResult,
   handleClearFilters,
   handleFilter,
-  resultsFound,
-  handleLikeAndComment
+  handleLikeAndComment,
 }: Props) {
   useScrollMemory();
   const [hasMore, setHasMore] = useState(true);
@@ -61,15 +60,19 @@ function InterviewsList({
       </div>
       <div className=' mt-1 flex justify-between'>
         <button
-        onClick={handleFilter}
-        className='flex sm:flex lg:hidden bg-sky-200 text-white rounded px-2 mx-1 '><MdOutlineFilterList className='w-7 text-sky-700 h-6 mt-1'/><p className='mt-1.5 mx-1 text-sky-700'>Filters</p></button>
+          onClick={handleFilter}
+          className='mx-1 flex rounded bg-sky-200 px-2 text-white sm:flex lg:hidden '
+        >
+          <MdOutlineFilterList className='mt-1 h-6 w-7 text-sky-700' />
+          <p className='mx-1 mt-1.5 text-sky-700'>Filters</p>
+        </button>
         {!loading && showFiltersResult ? (
           <div className='mt-1 flex'>
             <div
               onClick={handleClearFilters}
-              className='group inline-flex items-center roundedpx-2 py-0.'
+              className='roundedpx-2 py-0. group inline-flex items-center'
             >
-              <span className='text-xs underline text-sky-700 cursor-pointer group-hover:text-sky-800 '>
+              <span className='cursor-pointer text-xs text-sky-700 underline group-hover:text-sky-800 '>
                 Clear filters
               </span>
             </div>
@@ -79,6 +82,12 @@ function InterviewsList({
         )}
         <DropDown />
       </div>
+      {details && details.length === 0 && 
+      <div className='mt-2 rounded border border-red-400 bg-red-100 p-4'>
+        <p className='mb-1 text-center'>
+          Oops, it appears there are no visa interview posts to display at the moment. 🌐✈️ How about adjusting your search filters to unlock the information you're seeking? Feel free to tailor your search and embark on your visa interview journey once more! 🌟🌍🔍
+        </p>
+      </div>}
       {isMobile && (
         <InfiniteScroll
           dataLength={details?.length || 10}
@@ -94,7 +103,10 @@ function InterviewsList({
               }
               return (
                 <div key={i} className='my-2'>
-                  <PostCard handleLikeAndComment={handleLikeAndComment} details={interview_list} />
+                  <PostCard
+                    handleLikeAndComment={handleLikeAndComment}
+                    details={interview_list}
+                  />
                 </div>
               );
             })}
@@ -110,15 +122,20 @@ function InterviewsList({
             }
             return (
               <div key={i} className='my-2'>
-                <PostCard handleLikeAndComment={handleLikeAndComment} details={interview_list} />
+                <PostCard
+                  handleLikeAndComment={handleLikeAndComment}
+                  details={interview_list}
+                />
               </div>
             );
           })}
           {loading && <PostCardSkeleton />}
           <div className='my-2 flex justify-center'>
-            <Button onClick={handleLoadMoreButton} isLoading={loading}>
-              Load more
-            </Button>
+            {details && details.length > 0 && (
+              <Button onClick={handleLoadMoreButton} isLoading={loading}>
+                Load more
+              </Button>
+            )}
           </div>
         </div>
       )}

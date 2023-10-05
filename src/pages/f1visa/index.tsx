@@ -36,8 +36,7 @@ export interface InterviewsListProps {
 [];
 
 const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
-  const [interviewList, setInterviewList] =
-    useState<InterviewDataFields[]>(details);
+  const [interviewList, setInterviewList] = useState<InterviewDataFields[]>(details);
   const [offset, setOffset] = useState(10);
   const [isFilterMode, setIsFilterMode] = useState(false);
   const [filteredData, setFilteredData] = useState<InterviewDataFields[]>();
@@ -106,10 +105,9 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
     InterviewDataFields[] | undefined
   >(
     isSearched && router.query.search
-      ? `/api/filterinterviewsdata?consulate=${router.query.consulate}&outcome=${router.query.outcome}&year=${router.query.year}&job=${router.query.job}&search=${router.query.search}`
+      ? `/api/getdatabysearch?search=${router.query.search}`
       : ''
   );
-
   useEffect(() => {
     if (
       router.query.consulate ||
@@ -236,7 +234,6 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
   };
 
   const handleLikeAndComment = async (id: Types.ObjectId) => {
-    console.log('called');
     await fetch('/api/likeandcomments', {
       method: 'PUT',
       body: JSON.stringify({

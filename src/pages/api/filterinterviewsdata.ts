@@ -32,11 +32,6 @@ export default async function handler(
       req.query.job && typeof req.query.job === 'string'
         ? req.query.job
         : '';
-    const search =
-      req.query.search && typeof req.query.search === 'string'
-        ? req.query.search
-        : '';
-
     // Fetch interview data from MongoDB
     const interviewDataList = await InterviewDataModel.find();
 
@@ -74,13 +69,6 @@ export default async function handler(
     if (yearsList.length > 0 && years !== 'All' && years !== 'undefined') {
       interviewsList = interviewsList.filter((item) =>
         yearsList.includes(item.interview_details.interview_date.getFullYear().toString())
-      );
-    }
-
-    // Filter by search
-    if (search !== '' && search !== 'All' && search !== 'undefined') {
-      interviewsList = interviewsList.filter((item) =>
-        item.interview_details.university.toLowerCase().includes(search.toLowerCase())
       );
     }
 

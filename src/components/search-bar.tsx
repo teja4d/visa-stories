@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { useEffect,useRef, useState } from 'react';
+import { FormEvent, useEffect,useRef, useState } from 'react';
 import { FiSearch } from 'react-icons/fi';
 
 import useScrollNav from '@/hooks/useScrollNav';
@@ -44,8 +44,8 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
     }
   }, [router.query.searchBar]);
 
-  function handleSearchBar(): void {
-
+  function handleSearchBar(e: FormEvent): void {
+    e.preventDefault();
     router.push(
       {
         pathname: router.pathname,
@@ -61,6 +61,7 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
     if (handleSearch) {
       handleSearch(search);
     }
+
   }
 
   // enable search button if text more than three
@@ -69,7 +70,7 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
   }, [search]);
 
   return (
-    <form className='flex items-center sm:mx-1 lg:mx-0 mx-1'>
+    <form className='flex items-center sm:mx-1 lg:mx-0 mx-1' onSubmit={handleSearchBar}>
       <label htmlFor='simple-search' className='sr-only'>
         Search
       </label>
@@ -86,8 +87,9 @@ function SearchBar({ handleSearch,handleSearchMobileClick }: Props) {
         />
         <button
           className='px-4 py-2 bg-sky-200 border rounded-r border-l-0 border-sky-300 text-sky-600 focus:border-sky-500 focus:ring-sky-500'
-          onClick={handleSearchBar}
+          //onClick={handleSearchBar}
           disabled={!isEnabled}
+          type='submit'
         >
           <FiSearch className='h-6 w-6' />
         </button>
