@@ -1,4 +1,6 @@
 import withBundleAnalyzer from '@next/bundle-analyzer';
+import withPWA from 'next-pwa';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
@@ -36,8 +38,13 @@ const nextConfig = {
       },
     ];
   },
+  pwa:{
+    dest:'public'
+  }
 };
 
 export default withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
-})(nextConfig);
+});
+
+withPWA(nextConfig);
