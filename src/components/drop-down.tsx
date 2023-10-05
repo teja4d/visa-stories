@@ -62,7 +62,7 @@ function DropDown() {
           </button>
         </div>
         <div
-          className={`absolute right-0 z-10 mt-2 w-40 origin-top-right rounded-md bg-white shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none ${
+          className={`absolute right-0 z-10 mt-2 w-40 origin-top-right rounded bg-white shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none ${
             isOpen ? '' : 'hidden'
           }`}
           role='menu'
@@ -89,15 +89,7 @@ function DropDown() {
             >
               Oldest
             </button>
-            {/* <Link
-              href='#'
-              className='block px-4 py-2 text-sm text-gray-500'
-              role='menuitem'
-              tabIndex={-1}
-              id='menu-item-2'
-            >
-              Newest 
-            </Link>*/}
+
             <button
               className={`block  w-full text-start px-4 py-2 text-sm hover:bg-slate-100 focus:text-black ${sortBy === "visaattempts" ? 'text-black':'text-gray-500'}`}
               role='menuitem'
@@ -107,15 +99,6 @@ function DropDown() {
             >
              Visa attempts
             </button>
-            {/* <a
-              href='#'
-              className='block px-4 py-2 text-sm text-gray-500'
-              role='menuitem'
-              tabIndex={-1}
-              id='menu-item-4'
-            >
-              Attempts: High to Low
-            </a> */}
           </div>
         </div>
       </div>

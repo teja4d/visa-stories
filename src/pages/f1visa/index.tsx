@@ -199,16 +199,20 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
   }, [sorting]);
 
   const handleLoadMore = () => {
-    setOffset((prev) => prev + 10);
-    const endIndex = offset + pageSize;
-    if (isFilterMode) {
-      if (filteredData) {
-        setInterviewList(filteredData.slice(0, endIndex));
-      }
+    if(!isFilterMode || !isSearched){
+      setOffset((prev) => prev + 10);
     }
-    if (isSearched) {
-      if (searchedData) {
-        setInterviewList(searchedData.slice(0, endIndex));
+    else{
+      const endIndex = interviewList.length + pageSize;
+      if (isFilterMode) {
+        if (filteredData) {
+          setInterviewList(filteredData.slice(0, endIndex));
+        }
+      }
+      if (isSearched) {
+        if (searchedData) {
+          setInterviewList(searchedData.slice(0, endIndex));
+        }
       }
     }
   };
@@ -229,9 +233,6 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
     setFilteredData(undefined);
   };
 
-  const onHandleFilters = () => {
-    //handle apply filters button
-  };
 
   const handleLikeAndComment = async (id: Types.ObjectId) => {
     await fetch('/api/likeandcomments', {
@@ -247,7 +248,6 @@ const Index: NextPage<Props> = ({ details, title, filtersCount }: Props) => {
   return (
     <DefaultLayout seoProps={{ title: title }}>
       <F1HomePage
-        onHandleFilters={onHandleFilters}
         details={interviewList}
         resultsFound={filteredData?.length || searchData?.length}
         title={title}

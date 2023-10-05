@@ -26,16 +26,7 @@ const [consulateFilterChecked,setConsulateFilterChecked] = useState<FilterProps[
 const [visaOutComeFilterChecked,setVisaOutComeFilterChecked] = useState<FilterProps[]>();
 const [yearFilterChecked,setYearFilterChecked] = useState<FilterProps[]>();
 const [jobFilterChecked,setJobFilterChecked] = useState<FilterProps[]>();
-const [isApplyDisabled,setIsApplyDisabled] = useState<boolean>(true);
 const router = useRouter();
-
-useEffect(()=>{
-  if(consulateFilterChecked || visaOutComeFilterChecked || yearFilterChecked||jobFilterChecked){
-    setIsApplyDisabled(false);
-  }else{
-    setIsApplyDisabled(true);
-  }
-},[consulateFilterChecked, jobFilterChecked, visaOutComeFilterChecked, yearFilterChecked]);
 
 const handleConsulateFilter = (filters:FilterProps[]|undefined) =>{
   setConsulateFilterChecked(filters);
@@ -103,7 +94,7 @@ const handleApplyFilters = (e:FormEvent) =>{
         name='job'
         key='job'
       />
-      <Button className="text-center my-2 sm:p-2 lg:p-0.5 inline-block w-full" type="submit" disabled={isApplyDisabled} > Apply Filters</Button>
+      <Button className="text-center my-2 sm:p-2 lg:p-0.5 inline-block w-full" type="submit" > Apply Filters</Button>
     </form>
   );
 };

@@ -5,14 +5,17 @@ type Props = {
   centerSideChildren: React.ReactNode
   rightSideChildren?: React.ReactNode
   children?:React.ReactNode,
-  fullWidth?:boolean
+  fullWidth?:boolean,
+  centerLoading?:React.ReactNode,
+  isLoading?:boolean
 }
 
 function MainScreen({leftSideChildren,
   centerSideChildren,
   rightSideChildren,
   children,
-  fullWidth=false
+  centerLoading,
+  isLoading=false
 }: Props) {
   return (
       <main className='xs:px-0 mx-auto max-w-7xl bg-gray-100 px-0 lg:px-8'>
@@ -21,7 +24,7 @@ function MainScreen({leftSideChildren,
             {/* <!-- Left --> */}
             {leftSideChildren && <div className='mt-2 hidden lg:block sm:hidden'>{leftSideChildren}</div>}
             {/* <!-- Main --> */}
-            <div className='lg:col-span-3'>{centerSideChildren}</div>
+             <div className='lg:col-span-3'>{isLoading? centerLoading :centerSideChildren}</div>
             {/* <!-- right --> */}
             {leftSideChildren && <div className='lg:col-span-1 hidden lg:block sm:hidden'>{rightSideChildren}</div>}
           </div>

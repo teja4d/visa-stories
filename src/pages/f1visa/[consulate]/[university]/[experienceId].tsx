@@ -9,6 +9,7 @@ import connectDB from '@/database/db';
 import InterviewExperience from '@/components/interview-details-page/interview-experience-page';
 import DefaultLayout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
+
 import fetchInterviewDataWithPagination from '@/utilities/intervieslistHelperFunction';
 
 
@@ -35,17 +36,18 @@ const InterviewExperiencePage: NextPage<Props> = ({
 
 export const getStaticProps: GetStaticProps<Props> = async (context) => {
   const experienceId = context.params?.experienceId;
-
   try {
     connectDB();
     const data: InterviewDataFields | null = await InterviewDataModel.findOne({
       _id: experienceId,
     });
+
     if (!data) {
       return {
         notFound: true,
       };
     }
+
     return {
       props: {
         details: JSON.parse(JSON.stringify(data)),
@@ -59,7 +61,6 @@ export const getStaticProps: GetStaticProps<Props> = async (context) => {
       revalidate: 60 * 60,
     };
   } catch (error) {
-    console.error('Error fetching data:', error);
     return {
       notFound: true,
     };
@@ -72,7 +73,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
     connectDB();
     const dataRes = await fetchInterviewDataWithPagination('0', 10);
     const data:InterviewDataFields[] = JSON.parse(JSON.stringify(dataRes));
-
     if (data) {
       const paths = data.map((x) => ({
         params: {
@@ -91,7 +91,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
       fallback: true,
     };
   } catch (error) {
-    console.error('Error fetching data:', error);
     return {
       paths: [],
       fallback: true,

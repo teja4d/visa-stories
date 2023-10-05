@@ -4,8 +4,6 @@ import { VisaDocuments } from '@/lib/InterviewsdataTypes';
 
 import CheckList from '@/components/checklist';
 import DefaultLayout from '@/components/layout/Layout';
-import MainScreen from '@/components/layout/MainScreen';
-
 interface Props {
   details:VisaDocuments[]
 }

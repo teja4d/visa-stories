@@ -3,9 +3,6 @@ import { useRouter } from 'next/router';
 import { FC, useEffect } from 'react';
 import { IoArrowBackOutline } from 'react-icons/io5';
 
-import Button from '@/components/buttons/Button';
-import MainScreen from '@/components/layout/MainScreen';
-import LinkedInComment from '@/components/post-card/comments';
 import PostCard from '@/components/post-card/post-card';
 
 interface Props {
@@ -28,26 +25,21 @@ const InterviewExperience: FC<Props> = ({ details }: Props) => {
   }, []);
 
   return (
-    <MainScreen
-      centerSideChildren={
-        <>
-          <Button
+    <div className="max-w-7xl mx-auto bg-white py-2 px-1 rounded">
+          <div className='px-3'>
+          <button
             onClick={handleBack}
-            leftIcon={IoArrowBackOutline}
-            className='my-2 ml-2 border border-sky-300 bg-sky-500 p-2 text-white hover:bg-sky-400 sm:ml-2 lg:ml-0'
-            variant='light'
-            leftIconClassName='text-white'
+            className='mx-1 flex rounded bg-sky-200 p-1 text-white'
           >
-            Back
-          </Button>
-          <PostCard details={details} handleLikeAndComment={()=>{console.log('clicked')}}>
-            <LinkedInComment />
+           <IoArrowBackOutline className='text-xl pt-0.5 text-sky-700' />
+          <p className='mx-1 text-sky-700'>Back</p>
+          </button>
+          </div>
+          <PostCard fullpage details={details} handleLikeAndComment={()=>{console.log('clicked')}}>
+            <></>
           </PostCard>
-        </>
-      }
-      leftSideChildren={<></>}
-      rightSideChildren={<></>}
-    />
+    </div>
+    
   );
 };
 

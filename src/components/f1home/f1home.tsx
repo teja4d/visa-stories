@@ -11,14 +11,15 @@ import { FiltersCard } from '@/components/f1home/filters-card';
 import InterviewsList from '@/components/f1home/interviewsList';
 import MainScreen from '@/components/layout/MainScreen';
 import PostCardSkeleton from '@/components/post-card/post-card-skeleton';
-import SearchBar from '@/components/search-bar';
+
+import SearchBar from '@/elements/search-bar/search-bar';
+
 
 interface Props {
   details: InterviewDataFields[];
   title: string;
   onHandleLoadMore: () => void;
   onHandleClearfilters:()=>void;
-  onHandleFilters:()=>void;
   consulateFilters: FilterProps[];
   visaOutComeFilters: FilterProps[];
   yearFilters: FilterProps[];
@@ -39,7 +40,6 @@ export interface LoadMoreFilters {
 const F1HomePage: FC<Props> = ({
   details,
   onHandleLoadMore,
-  onHandleFilters,
   isFilterLoading,
   isListLoading,
   consulateFilters,
@@ -57,10 +57,6 @@ const F1HomePage: FC<Props> = ({
   const isMobile = useMobile();
 
   useEffect(() => {
-    setShowFiltersMobile(query.filter ? true : false);
-  }, [query.filter]);
-
-  useEffect(() => {
     if (query.consulate || query.outcome || query.year || query.search) {
       setShowFiltersDetails(true);
     } else {
@@ -68,53 +64,37 @@ const F1HomePage: FC<Props> = ({
     }
   }, [query.consulate, query.outcome, query.year,query.search]);
 
-  const handleCloseBottomDrawer = () => {
-    setShowFiltersMobile(false);
-    router.push(
-      {
-        pathname: router.pathname,
-        query: {},
-      },
-      undefined,
-      { shallow: true }
-    );
-  };
-
   const handleFilter = () => {
     if (window.navigator.vibrate) {
       window.navigator.vibrate(10);
     }
-    router.push({
-      pathname: '/f1visa',
-      query: {
-        ...router.query,
-        filter: true,
+    setShowFiltersMobile(true);
+  }
+
+  function handleSearchBar(search:string): void {
+    router.push(
+      {
+        pathname: router.pathname,
+        query: {
+          ...router.query,
+          search: search,
+        },
       },
-    },
-    undefined,
-    { shallow: true});
+      undefined,
+      { shallow: true }
+    );
+  }
+
+  function handleSelectFilters(): void {
+    setShowFiltersMobile(!showFiltersMobile)
   }
 
   return (
     <MainScreen
+      isLoading={isFilterLoading}
       centerSideChildren={
-        <>
-          {isFilterLoading ? (
-            <div className='sm:px-0 lg:px-2'>
-            <div className='mt-2'>
-            {!isMobile && <SearchBar/>}
-            </div>
-            <div className='mt-2 mx-2 h-6 bg-gray-200 rounded-sm'>
-            </div>
-              {Array(3)
-                .fill(0)
-                .map((x, i) => (
-                  <PostCardSkeleton key={i} />
-                ))}
-            </div>
-          ) : (
             <InterviewsList
-              handleFilter={handleFilter}
+              handleFilter={handleSelectFilters}
               handleClearFilters={onHandleClearfilters}
               handleLoadMore={onHandleLoadMore}
               handleLikeAndComment={handleLikeAndComment}
@@ -122,19 +102,20 @@ const F1HomePage: FC<Props> = ({
               loading={isListLoading}
               showFiltersResult={showFiltersDetails}
               resultsFound={resultsFound}
+              handleSearchBar={handleSearchBar}
             />
-          )}
-        </>
       }
+      
       leftSideChildren={
         <FiltersCard
-          handleFilters={onHandleFilters}
+          handleFilters={handleFilter}
           yearFilters={yearFilters}
           visaOutComeFilters={visaOutComeFilters}
           consulateFilters={consulateFilters}
           jobFilters={jobFilters}
         />
       }
+
       rightSideChildren={
         <div className='bg-sky-100 border border-sky-400 rounded p-4 mt-2'>
           <h4 className='text-center mb-1'>Thankyou!😀</h4>
@@ -143,14 +124,28 @@ const F1HomePage: FC<Props> = ({
           Share visa experience
         </ButtonLink> */}
       </div>}
-    >
+
+      centerLoading={<div className='sm:px-0 lg:px-2'>
+                        <div className='mt-2'>
+                        {!isMobile && <SearchBar handleSearch={handleSearchBar}/>}
+                        </div>
+                        <div className='mt-2 mx-2 h-6 bg-gray-200 rounded-sm'>
+                        </div>
+                          {Array(3)
+                            .fill(0)
+                            .map((x, i) => (
+                              <PostCardSkeleton key={i} />
+                            ))}
+                       </div>}>
+        
       {isMobile &&
       <BottomDrawer
         show={showFiltersMobile}
-        handleClose={handleCloseBottomDrawer}
+        handleClose={()=>setShowFiltersMobile(false)}
+        handleClear={onHandleClearfilters}
       >
         <FiltersCard
-          handleFilters={onHandleFilters}
+          handleFilters={handleSelectFilters}
           yearFilters={yearFilters}
           visaOutComeFilters={visaOutComeFilters}
           jobFilters={jobFilters}
